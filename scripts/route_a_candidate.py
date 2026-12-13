@@ -16,7 +16,9 @@ def main():
     def name_match(r,name):
         tags=r.get("tags",{})
         names=[norm(tags.get(k,"")) for k in ("name","alt_name")]
-        aliases={"carrera 7":{"carrera 7","avenida carrera 7","avenida francisco el hombre"},"carrera 15":{"carrera 15","avenida carrera 15","avenida de los estudiantes"},"calle 15":{"calle 15","avenida calle 15","avenida el progreso"},"calle 1":{"calle 1","calle primera","calle 1a","calle 1 a","avenida primera"}}
+        aliases={"carrera 7":{"carrera 7","avenida carrera 7","avenida francisco el hombre"},"carrera 15":{"carrera 15","avenida carrera 15","avenida de los estudiantes"},"calle 15":{"calle 15","avenida calle 15","avenida el progreso"},"calle 1":{"calle 1","calle primera","calle 1a","calle 1 a","avenida primera","la marina","avenida la marina","calle 1 la marina","calle 1a la marina","calle 1 avenida la marina","calle 1a avenida la marina"}}
+        if name=="calle 1":
+            return any(n in aliases[name] or re.match(r"^calle 1(?:a)? (?:avenida |av )?(?:de )?(?:la )?marina$",n) for n in names)
         return bool(set(names)&aliases.get(name,{name}))
     controls=[]
     for c in spec["controls"]:
@@ -27,8 +29,17 @@ def main():
             n1,n2=nodes(a),nodes(b)
             shared=sorted(set(n1)&set(n2))
             if not shared:
-                print(f"Unresolved intersection {a} / {b}: {len(n1)} and {len(n2)} nodes")
-                controls.append({"name":c["name"],"error":"unresolved intersection"})
+                pairs=sorted((gap(p,q),i,j) for i,p in n1.items() for j,q in n2.items())[:5]
+                print(f"Unresolved exact intersection {a} / {b}: {len(n1)} and {len(n2)} nodes")
+                for d,i,j in pairs:
+                    print(f"Nearby named-road endpoints: {d:.1f}m {i} {n1[i]} / {j} {n2[j]}")
+                if pairs and pairs[0][0]<=75:
+                    d,i,j=pairs[0]
+                    # Do not draw a straight connection; use a real OSM road node
+                    # and let the bus router choose legal connecting streets.
+                    controls.append({"name":c["name"],"point":n1[i],"method":"provisional_nearby_named_road_node","separation_m":round(d,1),"other_road_node":n2[j],"osm_nodes":[i,j]})
+                else:
+                    controls.append({"name":c["name"],"error":"unresolved intersection beyond 75m","nearest_distance_m":round(pairs[0][0],1) if pairs else None})
                 continue
             # Multiple shared nodes may represent divided roads. Use deterministic
             # medoid solely for the test and retain every alternative in output.

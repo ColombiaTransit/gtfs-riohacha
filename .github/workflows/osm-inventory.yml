@@ -1,0 +1,74 @@
+name: OSM transit inventory
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/osm-inventory.yml'
+      - 'data/route_inventory.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/osm-inventory.yml'
+      - 'data/route_inventory.json'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source inventory
+        run: |
+          python - <<'PY'
+          import json
+          with open('data/route_inventory.json') as f:
+              data = json.load(f)
+          assert data['status'] == 'research_only'
+          assert len({r['id'] for r in data['routes']}) == len(data['routes'])
+          assert all(s in data['sources'] for r in data['routes'] for s in r['sources'])
+          assert data['service']['actual_headway_secs'] is None
+          PY
+      - name: Fetch candidate stops and routes
+        run: |
+          mkdir -p inventory
+          cat > inventory/query.overpass <<'EOF'
+          [out:json][timeout:90];
+          (
+            nwr["highway"="bus_stop"](11.48,-72.96,11.58,-72.86);
+            nwr["public_transport"~"^(platform|stop_position|station)$"](11.48,-72.96,11.58,-72.86);
+            nwr["amenity"="bus_station"](11.48,-72.96,11.58,-72.86);
+            relation["route"="bus"](11.48,-72.96,11.58,-72.86);
+            relation["route_master"="bus"](11.48,-72.96,11.58,-72.86);
+          );
+          out center;
+          EOF
+          curl --fail-with-body --retry 2 --max-time 120 --data-urlencode "data@inventory/query.overpass" "${OVERPASS_URL:-https://overpass-api.de/api/interpreter}" -o inventory/osm-transit.json
+          python - <<'PY'
+          import json, collections, csv, os
+          with open('inventory/osm-transit.json') as f:
+              data = json.load(f)
+          if data.get('remark'):
+              raise SystemExit(data['remark'])
+          counts = collections.Counter()
+          with open('inventory/candidates.csv','w',newline='') as f:
+              writer=csv.writer(f)
+              writer.writerow(['osm_type','osm_id','name','lat','lon','highway','public_transport','amenity','route','ref','operator'])
+              for e in data['elements']:
+                  t=e.get('tags',{})
+                  p=e.get('center',e)
+                  counts[(e['type'], t.get('route',t.get('public_transport',t.get('highway',t.get('amenity','other')))))]+=1
+                  writer.writerow([e['type'],e['id'],t.get('name',''),p.get('lat',''),p.get('lon',''),*[t.get(k,'') for k in ('highway','public_transport','amenity','route','ref','operator')]])
+          summary='## Riohacha OSM candidates\n\n'+'\n'.join(f'- {typ} / {tag}: {n}' for (typ,tag),n in sorted(counts.items()))+'\n\nCandidate data only; route association not verified. © OpenStreetMap contributors (ODbL).\n'
+          with open('inventory/summary.md','w') as f:
+              f.write(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write(summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riohacha-osm-inventory
+          path: inventory/

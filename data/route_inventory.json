@@ -1,0 +1,140 @@
+{
+  "checked_on": "2026-12-13",
+  "status": "research_only",
+  "agency": {
+    "agency_id": "transpadilla",
+    "agency_name": "TransPadilla",
+    "legal_name": "Transportes Padilla S.A.S.",
+    "nit": "901.775.840-4",
+    "agency_timezone": "America/Bogota",
+    "agency_lang": "es"
+  },
+  "service": {
+    "source": "municipality",
+    "applies_to": [
+      "A",
+      "B"
+    ],
+    "monday_saturday": {
+      "start": "06:00:00",
+      "end": "20:00:00"
+    },
+    "sunday_holiday": {
+      "start": "06:00:00",
+      "end": "18:00:00"
+    },
+    "end_semantics": "service window, not verified last departure",
+    "holiday_country": "CO",
+    "fare_cop": 3000,
+    "actual_headway_secs": null,
+    "launch_vehicles_total": 10
+  },
+  "authorization": {
+    "source": "authorization",
+    "resolution": "1501",
+    "date": "2023-12-22",
+    "authorized_routes": 5,
+    "peak_headway_secs": 300,
+    "off_peak_headway_secs": 600,
+    "fleet_min": 61,
+    "fleet_max": 73,
+    "operational_headway_verified": false
+  },
+  "routes": [
+    {
+      "id": "A",
+      "reported_operating_from": "2026-05-23",
+      "route_type": 3,
+      "loop": true,
+      "terminal": "Terminal de Transportes",
+      "launch_vehicles": 5,
+      "confirmed_sectors": [
+        "7 de Agosto",
+        "15 de Mayo",
+        "Los Nogales",
+        "Los Olivos",
+        "Avenida Francisco el Hombre",
+        "Avenida de los Estudiantes",
+        "Cuatro Vías",
+        "Mercado Viejo",
+        "Dividivi",
+        "Mercado Nuevo"
+      ],
+      "reported_waypoint_order": [
+        "Terminal de Transportes",
+        "Carrera 7",
+        "Mercado Nuevo",
+        "Dividivi",
+        "7 de Agosto",
+        "15 de Mayo",
+        "Los Nogales",
+        "Los Olivos",
+        "Aeropuerto",
+        "SENA",
+        "Avenida Francisco el Hombre",
+        "Cuatro Vías",
+        "Avenida de los Estudiantes",
+        "Calle Primera",
+        "Mercado Viejo",
+        "Terminal de Transportes"
+      ],
+      "waypoint_order_status": "user-supplied El Tiempo summary; not independently verified; not a stop list",
+      "sources": [
+        "municipality",
+        "launch",
+        "secondary",
+        "user_report",
+        "route_letters"
+      ]
+    },
+    {
+      "id": "B",
+      "reported_operating_from": "2026-05-23",
+      "route_type": 3,
+      "loop": true,
+      "terminal": "Terminal de Transportes",
+      "launch_vehicles": 5,
+      "confirmed_sectors": [
+        "Las Tunas",
+        "Coquivacoa",
+        "Calle Ancha",
+        "Divina Pastora",
+        "Parque de Los Cañones",
+        "Salida a Maicao",
+        "Caribe",
+        "Nuevo Horizonte",
+        "Jorge Pérez",
+        "El Portal"
+      ],
+      "waypoint_order_status": "unordered coverage only",
+      "sources": [
+        "municipality",
+        "secondary",
+        "launch",
+        "route_letters"
+      ]
+    },
+    {
+      "id": "C",
+      "reported_operating_by": "2026-06-05",
+      "route_type": 3,
+      "loop": null,
+      "terminal": null,
+      "confirmed_sectors": [],
+      "waypoint_order_status": "unknown",
+      "sources": [
+        "route_c"
+      ]
+    }
+  ],
+  "unconfirmed_additional_routes": 2,
+  "sources": {
+    "municipality": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-pone-fin-a-m%C3%A1s-de-dos-d%C3%A9cadas-sin-transporte-p%C3%BAblico-organizado-en-Riohacha.aspx",
+    "launch": "https://enterateguajira.com/riohacha-estrena-transporte-publico-con-diez-buses-climatizados/",
+    "authorization": "https://guajiranews.com/actualidad-politica/exalcalde-jose-ramiro-bermudez-destaca-adjudicacion-de-nuevas-rutas-de-transporte-en-riohacha/",
+    "route_c": "https://guajiranews.com/actualidad/mas-conectividad-para-riohacha-con-la-entrada-en-operacion-de-la-ruta-c-de-transpadilla/",
+    "secondary": "https://www.elinformador.com.co/index.php/la-ciudad/81-distrito/352507-trans-padilla-liderara-el-regreso-del-transporte-publico-urbano-a-riohacha-con-microbuses-climatizados",
+    "user_report": "https://www.eltiempo.com/colombia/otras-ciudades/riohacha-estrena-transporte-publico-urbano-tras-mas-de-dos-decadas-sin-un-sistema-organizado-asi-entro-a-funcionar-el-servicio-3559285",
+    "route_letters": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-confirma-que-el-servicio-de-TransPadilla-continuar%C3%A1-gratis-este-martes-26-de-mayo-para-toda-la-ciuda.aspx"
+  }
+}

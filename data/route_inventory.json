@@ -84,7 +84,9 @@
         "launch",
         "secondary",
         "user_report",
-        "route_letters"
+        "route_letters",
+        "launch_official",
+        "september_ab"
       ]
     },
     {
@@ -111,7 +113,9 @@
         "municipality",
         "secondary",
         "launch",
-        "route_letters"
+        "route_letters",
+        "launch_official",
+        "september_ab"
       ]
     },
     {
@@ -120,11 +124,18 @@
       "route_type": 3,
       "loop": null,
       "terminal": null,
-      "confirmed_sectors": [],
-      "waypoint_order_status": "unknown",
+      "confirmed_sectors": [
+        "Calle 15",
+        "Vía hacia Uniguajira",
+        "Universidad de La Guajira"
+      ],
+      "waypoint_order_status": "operator map shows urban circuit and university corridor; street-level turn sequence and direction still pending",
       "sources": [
-        "route_c"
-      ]
+        "route_c",
+        "route_c_map",
+        "university_address"
+      ],
+      "destination": "Universidad de La Guajira"
     }
   ],
   "unconfirmed_additional_routes": 2,
@@ -135,6 +146,33 @@
     "route_c": "https://guajiranews.com/actualidad/mas-conectividad-para-riohacha-con-la-entrada-en-operacion-de-la-ruta-c-de-transpadilla/",
     "secondary": "https://www.elinformador.com.co/index.php/la-ciudad/81-distrito/352507-trans-padilla-liderara-el-regreso-del-transporte-publico-urbano-a-riohacha-con-microbuses-climatizados",
     "user_report": "https://www.eltiempo.com/colombia/otras-ciudades/riohacha-estrena-transporte-publico-urbano-tras-mas-de-dos-decadas-sin-un-sistema-organizado-asi-entro-a-funcionar-el-servicio-3559285",
-    "route_letters": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-confirma-que-el-servicio-de-TransPadilla-continuar%C3%A1-gratis-este-martes-26-de-mayo-para-toda-la-ciuda.aspx"
+    "route_letters": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-confirma-que-el-servicio-de-TransPadilla-continuar%C3%A1-gratis-este-martes-26-de-mayo-para-toda-la-ciuda.aspx",
+    "route_c_map": "https://i0.wp.com/guajiranews.com/wp-content/uploads/2026/06/image-261.png?fit=800%2C270&ssl=1",
+    "university_address": "https://uniguajira.edu.co/transparencia-y-acceso-a-informacion-publica/informacion-de-contacto/",
+    "launch_official": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Con-diez-buses,-Riohacha-tiene-una-nueva-forma-para-mover-a-su-gente.aspx",
+    "september_ab": "https://genteculturaypueblo.com/2026/09/con-poesia-a-bordo-del-transporte-publico-y-recorridos-por-el-malecon-buscan-declarar-a-los-ninos-de-riohacha-como-guardianes-del-territorio.html"
+  },
+  "osm_inventory": {
+    "run_id": 49110998113,
+    "checked_on": "2026-12-13",
+    "counts": {
+      "bus_stop": 40,
+      "platform": 28,
+      "station": 4,
+      "bus_route_relations": 0
+    },
+    "note": "Counts of unique OSM elements by mutually exclusive summary classification; university stop names may predate TransPadilla. Do not equate older university route 1/2 with A/B/C. Validate geometry and current operation.",
+    "terminal_candidates": [
+      {
+        "osm_id": 10760104350,
+        "lat": 11.5410043,
+        "lon": -72.9112228
+      },
+      {
+        "osm_id": 10760104351,
+        "lat": 11.5407389,
+        "lon": -72.9112715
+      }
+    ]
   }
 }

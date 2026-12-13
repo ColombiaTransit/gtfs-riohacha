@@ -1,0 +1,56 @@
+name: Reconstruct route candidates
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/reconstruct.yml'
+      - 'scripts/route_a_candidate.py'
+      - 'data/route_a_candidate.json'
+  workflow_dispatch:
+    inputs:
+      inventory_run:
+        description: Successful OSM inventory workflow run ID
+        required: true
+        default: '49111754950'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: riohacha-osm-inventory
+          run-id: ${{ inputs.inventory_run || '49111754950' }}
+          github-token: ${{ github.token }}
+          path: inventory
+      - name: Validate source snapshot
+        env:
+          INVENTORY_RUN: ${{ inputs.inventory_run || '49111754950' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          for name in ('roads','anchors','osm-transit'):
+              data=json.loads(Path(f'inventory/{name}.json').read_text())
+              if data.get('remark') or not isinstance(data.get('elements'),list):
+                  raise SystemExit(f'Invalid snapshot: {name}')
+              print(name, len(data['elements']))
+          Path('inventory/source-run.txt').write_text(os.environ['INVENTORY_RUN']+'\n')
+          PY
+      - name: Reconstruct route A
+        env:
+          GRAPHHOPPER_URL: ${{ secrets.GRAPHHOPPER_URL || vars.GRAPHHOPPER_URL }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/route_a_candidate.py inventory
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riohacha-route-candidates
+          path: |
+            inventory/route-a-*
+            inventory/source-run.txt
+          retention-days: 30

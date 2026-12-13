@@ -22,7 +22,13 @@ def main():
         return bool(set(names)&aliases.get(name,{name}))
     controls=[]
     for c in spec["controls"]:
-        if "intersection" in c:
+        if "osm_node" in c:
+            matches=[(r["id"],[g["lon"],g["lat"]]) for r in roads.values() for nid,g in zip(r.get("nodes",[]),r["geometry"]) if nid==c["osm_node"]]
+            if not matches or any(gap(p,c["point"])>2 for _,p in matches):
+                controls.append({"name":c["name"],"error":"OSM node missing or moved"})
+                continue
+            controls.append({"name":c["name"],"point":matches[0][1],"osm_node":c["osm_node"],"method":"provisional_named_road_control","note":c.get("note","")})
+        elif "intersection" in c:
             a,b=c["intersection"]
             def nodes(name):
                 return {nid:[g["lon"],g["lat"]] for r in roads.values() if name_match(r,name) for nid,g in zip(r.get("nodes",[]),r["geometry"])}

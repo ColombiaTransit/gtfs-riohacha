@@ -6,7 +6,9 @@
     "c": "https://i0.wp.com/guajiranews.com/wp-content/uploads/2026/06/image-261.png?resize=800%2C270&ssl=1",
     "calle_ancha": "https://www.riohacha-laguajira.gov.co/Secretarias/Documents/plan%20sectorial%20de%20Turismo%20del%20municipio%20de%20Riohacha%20V2.pdf",
     "portal_address": "https://www.planetacolombia.com/el-portal-de-la-15-F120BC3021ED641",
-    "portal_comuna": "https://es.wikipedia.org/wiki/Estructura_urbana_de_Riohacha"
+    "portal_comuna": "https://es.wikipedia.org/wiki/Estructura_urbana_de_Riohacha",
+    "c_corridor_municipal": "https://riohacha-laguajira.gov.co/MiMunicipio/Paginas/Vias-de-Comunicacion.aspx",
+    "c_launch": "https://guajiranews.com/actualidad/mas-conectividad-para-riohacha-con-la-entrada-en-operacion-de-la-ruta-c-de-transpadilla/"
   },
   "probes": [
     {
@@ -177,6 +179,178 @@
           "10760104351",
           1009499044
         ]
+      ]
+    },
+    {
+      "id": "C_loop_25_11",
+      "route": "C",
+      "description": "Hypothetical complete loop for map comparison only: operator diagram confirms Calle 15, urban loop and two-way university corridor. carrera 25 and calle 11 are alternative inferred streets, not readable or confirmed from the map. Urban reference is the city-side Maicao corridor rather than the unconfirmed terminal. Direction and university turnaround unknown.",
+      "controls": [
+        {
+          "name": "City-side Vía Riohacha–Maicao (junction proxy)",
+          "near_named_road": [
+            "via riohacha maicao",
+            "via maicao",
+            "riohacha maicao"
+          ],
+          "reference": [
+            -72.898,
+            11.538
+          ],
+          "max_distance_m": 1200
+        },
+        {
+          "name": "Calle 15 / Carrera 7",
+          "intersection": [
+            "calle 15",
+            "carrera 7"
+          ]
+        },
+        {
+          "name": "Calle 15 western proxy",
+          "intersection": [
+            "calle 15",
+            "carrera 25"
+          ]
+        },
+        {
+          "name": "Northwestern proxy",
+          "intersection": [
+            "carrera 25",
+            "calle 11"
+          ]
+        },
+        {
+          "name": "Northern city corridor proxy",
+          "intersection": [
+            "calle 11",
+            "carrera 7"
+          ]
+        },
+        {
+          "name": "Calle 15 / Carrera 7",
+          "intersection": [
+            "calle 15",
+            "carrera 7"
+          ]
+        },
+        {
+          "name": "City-side Vía Riohacha–Maicao (junction proxy)",
+          "near_named_road": [
+            "via riohacha maicao",
+            "via maicao",
+            "riohacha maicao"
+          ],
+          "reference": [
+            -72.898,
+            11.538
+          ],
+          "max_distance_m": 1200
+        },
+        [
+          "uniguajira",
+          "4395040114",
+          1157066257
+        ],
+        {
+          "name": "City-side Vía Riohacha–Maicao (junction proxy)",
+          "near_named_road": [
+            "via riohacha maicao",
+            "via maicao",
+            "riohacha maicao"
+          ],
+          "reference": [
+            -72.898,
+            11.538
+          ],
+          "max_distance_m": 1200
+        }
+      ]
+    },
+    {
+      "id": "C_loop_30_13",
+      "route": "C",
+      "description": "Hypothetical complete loop for map comparison only: operator diagram confirms Calle 15, urban loop and two-way university corridor. carrera 30 and calle 13 are alternative inferred streets, not readable or confirmed from the map. Urban reference is the city-side Maicao corridor rather than the unconfirmed terminal. Direction and university turnaround unknown.",
+      "controls": [
+        {
+          "name": "City-side Vía Riohacha–Maicao (junction proxy)",
+          "near_named_road": [
+            "via riohacha maicao",
+            "via maicao",
+            "riohacha maicao"
+          ],
+          "reference": [
+            -72.898,
+            11.538
+          ],
+          "max_distance_m": 1200
+        },
+        {
+          "name": "Calle 15 / Carrera 7",
+          "intersection": [
+            "calle 15",
+            "carrera 7"
+          ]
+        },
+        {
+          "name": "Calle 15 western proxy",
+          "intersection": [
+            "calle 15",
+            "carrera 30"
+          ]
+        },
+        {
+          "name": "Northwestern proxy",
+          "intersection": [
+            "carrera 30",
+            "calle 13"
+          ]
+        },
+        {
+          "name": "Northern city corridor proxy",
+          "intersection": [
+            "calle 13",
+            "carrera 7"
+          ]
+        },
+        {
+          "name": "Calle 15 / Carrera 7",
+          "intersection": [
+            "calle 15",
+            "carrera 7"
+          ]
+        },
+        {
+          "name": "City-side Vía Riohacha–Maicao (junction proxy)",
+          "near_named_road": [
+            "via riohacha maicao",
+            "via maicao",
+            "riohacha maicao"
+          ],
+          "reference": [
+            -72.898,
+            11.538
+          ],
+          "max_distance_m": 1200
+        },
+        [
+          "uniguajira",
+          "4395040114",
+          1157066257
+        ],
+        {
+          "name": "City-side Vía Riohacha–Maicao (junction proxy)",
+          "near_named_road": [
+            "via riohacha maicao",
+            "via maicao",
+            "riohacha maicao"
+          ],
+          "reference": [
+            -72.898,
+            11.538
+          ],
+          "max_distance_m": 1200
+        }
       ]
     }
   ]

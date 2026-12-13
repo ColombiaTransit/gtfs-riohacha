@@ -15,7 +15,7 @@ permissions:
 jobs:
   inventory:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     env:
       OVERPASS_URL: ${{ secrets.OVERPASS_URL || vars.OVERPASS_URL }}
     steps:
@@ -37,11 +37,11 @@ jobs:
           cat > inventory/query.overpass <<'EOF'
           [out:json][timeout:90];
           (
-            nwr["highway"="bus_stop"](11.48,-72.96,11.58,-72.86);
-            nwr["public_transport"~"^(platform|stop_position|station)$"](11.48,-72.96,11.58,-72.86);
-            nwr["amenity"="bus_station"](11.48,-72.96,11.58,-72.86);
-            relation["route"="bus"](11.48,-72.96,11.58,-72.86);
-            relation["route_master"="bus"](11.48,-72.96,11.58,-72.86);
+            nwr["highway"="bus_stop"](11.48,-72.96,11.58,-72.83);
+            nwr["public_transport"~"^(platform|stop_position|station)$"](11.48,-72.96,11.58,-72.83);
+            nwr["amenity"="bus_station"](11.48,-72.96,11.58,-72.83);
+            relation["route"="bus"](11.48,-72.96,11.58,-72.83);
+            relation["route_master"="bus"](11.48,-72.96,11.58,-72.83);
           );
           out center;
           EOF
@@ -75,6 +75,47 @@ jobs:
               f.write(summary)
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
               f.write(summary)
+          PY
+      - name: Fetch streets and named geographic anchors
+        run: |
+          url="${OVERPASS_URL:?Configure OVERPASS_URL}"
+          url="${url%/}"
+          case "$url" in */interpreter) ;; *) url="$url/interpreter";; esac
+          cat > inventory/roads.overpass <<'EOF'
+          [out:json][timeout:120];
+          way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|busway|road)(_link)?$"](11.48,-72.96,11.58,-72.83);
+          out geom;
+          EOF
+          cat > inventory/anchors.overpass <<'EOF'
+          [out:json][timeout:120];
+          (
+            nwr["name"]["place"](11.48,-72.96,11.58,-72.83);
+            nwr["name"]["amenity"~"^(university|college|school|bus_station|marketplace)$"](11.48,-72.96,11.58,-72.83);
+            nwr["name"~"Terminal|Aeropuerto|SENA|Uniguajira|Universidad de La Guajira|Mercado|Cuatro Vías|Cañones",i](11.48,-72.96,11.58,-72.83);
+          );
+          out center;
+          EOF
+          for part in roads anchors; do
+            curl --silent --show-error --fail-with-body --retry 1 --max-time 150 --data-urlencode "data@inventory/$part.overpass" "$url" -o "inventory/$part.json"
+          done
+          python - <<'PY'
+          import json, csv
+          for part in ('roads','anchors'):
+              with open(f'inventory/{part}.json') as f:
+                  data=json.load(f)
+              if data.get('remark') or 'elements' not in data:
+                  raise SystemExit(f'Incomplete {part} query')
+              print(f'{part}: {len(data["elements"])}')
+              if part=='anchors':
+                  with open('inventory/anchors.csv','w',newline='') as f:
+                      w=csv.writer(f)
+                      w.writerow(['osm_type','osm_id','name','lat','lon','place','amenity'])
+                      for e in data['elements']:
+                          t=e.get('tags',{})
+                          p=e.get('center',e)
+                          row=[e['type'],e['id'],t.get('name',''),p.get('lat',''),p.get('lon',''),t.get('place',''),t.get('amenity','')]
+                          w.writerow(row)
+                          print(*row)
           PY
       - uses: actions/upload-artifact@v4
         if: always()

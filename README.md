@@ -1,0 +1,23 @@
+# GTFS Riohacha
+
+Independent GTFS reconstruction for the urban bus network of Riohacha, La Guajira, Colombia (TransPadilla).
+
+**Research stage — not a passenger-ready GTFS feed.** Three routes are documented as having entered operation; five were authorized in 2023. No complete alignments, stop sequences or observed headways have been verified yet.
+
+## Operating baseline
+
+The district's [20 May 2026 announcement](https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-pone-fin-a-m%C3%A1s-de-dos-d%C3%A9cadas-sin-transporte-p%C3%BAblico-organizado-en-Riohacha.aspx) gives Monday–Saturday 06:00–20:00 and Sundays/holidays 06:00–18:00; COP 3000 introductory regular fare. Both initial routes start and finish at the Terminal de Transportes. These are service windows, not confirmed last departure times.
+
+The [authorization report](https://guajiranews.com/actualidad-politica/exalcalde-jose-ramiro-bermudez-destaca-adjudicacion-de-nuevas-rutas-de-transporte-en-riohacha/) describes five routes with 5-minute peak and 10-minute off-peak headways and 61–73 vehicles. The initial operation used just ten vehicles, so do not adopt those authorized headways as actual service.
+
+[Route C was reported operating on 5 June 2026](https://guajiranews.com/actualidad/mas-conectividad-para-riohacha-con-la-entrada-en-operacion-de-la-ruta-c-de-transpadilla/). No evidence yet of D/E operation. Current operation after June needs verification.
+
+## Next steps
+
+- Obtain the complete Resolución 1501 of 22 December 2023 and current route maps (especially C); check whether the operational routes differ from the authorization.
+- Inventory OSM stops, route relations and named streets; independently verify stop-to-route association and sequence.
+- Reconstruct bus-compatible street geometry and travel times using verified waypoints, not straight lines between neighborhoods.
+- Confirm actual headways, fleet allocation after C, last departures and holiday schedule. Use Python holidays for Colombia when building the feed.
+- Generate and validate GTFS, with a rolling three-month service calendar. Do not publish a feed until geometry and service assumptions are documented and checked.
+
+No Moovit data is used. OSM-derived data must retain appropriate attribution and comply with ODbL.

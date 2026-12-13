@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+      OVERPASS_URL: ${{ secrets.OVERPASS_URL || vars.OVERPASS_URL }}
     steps:
       - uses: actions/checkout@v4
       - name: Validate source inventory
@@ -45,7 +45,10 @@ jobs:
           );
           out center;
           EOF
-          curl --fail-with-body --retry 2 --max-time 120 --data-urlencode "data@inventory/query.overpass" "${OVERPASS_URL:-https://overpass-api.de/api/interpreter}" -o inventory/osm-transit.json
+          url="${OVERPASS_URL:?Configure OVERPASS_URL}"
+          url="${url%/}"
+          case "$url" in */interpreter) ;; *) url="$url/interpreter";; esac
+          curl --silent --show-error --fail-with-body --retry 2 --max-time 120 --data-urlencode "data@inventory/query.overpass" "$url" -o inventory/osm-transit.json
           python - <<'PY'
           import json, collections, csv, os
           with open('inventory/osm-transit.json') as f:
@@ -61,6 +64,12 @@ jobs:
                   p=e.get('center',e)
                   counts[(e['type'], t.get('route',t.get('public_transport',t.get('highway',t.get('amenity','other')))))]+=1
                   writer.writerow([e['type'],e['id'],t.get('name',''),p.get('lat',''),p.get('lon',''),*[t.get(k,'') for k in ('highway','public_transport','amenity','route','ref','operator')]])
+          for (typ,tag),n in sorted(counts.items()):
+              print(f"{typ} / {tag}: {n}")
+          for e in data['elements']:
+              t=e.get('tags',{})
+              if t.get('name') or t.get('ref'):
+                  print(e['type'],e['id'],t.get('name',''),t.get('ref',''),e.get('lat',e.get('center',{}).get('lat','')),e.get('lon',e.get('center',{}).get('lon','')))
           summary='## Riohacha OSM candidates\n\n'+'\n'.join(f'- {typ} / {tag}: {n}' for (typ,tag),n in sorted(counts.items()))+'\n\nCandidate data only; route association not verified. © OpenStreetMap contributors (ODbL).\n'
           with open('inventory/summary.md','w') as f:
               f.write(summary)

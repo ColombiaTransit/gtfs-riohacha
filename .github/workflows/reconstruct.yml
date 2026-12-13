@@ -8,6 +8,7 @@ on:
       - 'data/corridor_probes.json'
       - 'scripts/probe_corridors.py'
       - 'scripts/service_scenarios.py'
+      - 'scripts/review_stop_passages.py'
       - 'data/service_assumptions.json'
   workflow_dispatch:
     inputs:
@@ -52,6 +53,7 @@ jobs:
         run: |
           python scripts/route_a_candidate.py inventory
           python scripts/probe_corridors.py inventory
+          python scripts/review_stop_passages.py inventory
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -67,6 +69,7 @@ jobs:
             inventory/route-a-*
             inventory/probe-*
             inventory/stop-proximity.csv
+            inventory/stop-passages-review.csv
             inventory/research-*.csv
             inventory/source-run.txt
           retention-days: 30

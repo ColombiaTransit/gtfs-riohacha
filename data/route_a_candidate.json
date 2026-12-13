@@ -1,0 +1,116 @@
+{
+  "route_id": "A",
+  "status": "candidate_not_approved",
+  "source_order": "User supplied El Tiempo summary; municipal notice confirms sectors but not turn sequence",
+  "sources": {
+    "municipality": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-pone-fin-a-m%C3%A1s-de-dos-d%C3%A9cadas-sin-transporte-p%C3%BAblico-organizado-en-Riohacha.aspx",
+    "street_7": "https://diariodelnorte.net/laguajira/inician-la-socializacion-para-los-trabajos-de-la-avenida-francisco-el-hombre-con-ediles-de-las-comunas-de-riohacha/",
+    "street_15": "https://es.scribd.com/document/522397731/Decreto-Pot-2015",
+    "cuatro_vias": "https://es.scribd.com/document/515180671/Plan-de-Movilidad",
+    "barrio_15": "https://apps.procuraduria.gov.co/gi/gi/docs/41001-23-31-000-2004-00552-01%28ap%29.htm",
+    "nogales": "https://www.openstreetmap.org/node/8033731178"
+  },
+  "controls": [
+    {
+      "name": "Terminal",
+      "anchor": "terminal",
+      "osm_id": "10760104351",
+      "way_id": 1009499044
+    },
+    {
+      "name": "Carrera 7 / Calle 15",
+      "intersection": [
+        "carrera 7",
+        "calle 15"
+      ]
+    },
+    {
+      "name": "Mercado Nuevo",
+      "anchor": "mercado_nuevo",
+      "osm_id": "988434525",
+      "way_id": 171583189
+    },
+    {
+      "name": "Dividivi",
+      "anchor": "dividivi",
+      "osm_id": "11875349455",
+      "way_id": 389737356
+    },
+    {
+      "name": "7 de Agosto",
+      "anchor": "7_de_agosto",
+      "osm_id": "11874814470",
+      "way_id": 95166706
+    },
+    {
+      "name": "15 de Mayo",
+      "intersection": [
+        "carrera 9",
+        "calle 34"
+      ]
+    },
+    {
+      "name": "Los Nogales",
+      "point": [
+        -72.91144,
+        11.52702
+      ]
+    },
+    {
+      "name": "Los Olivos",
+      "anchor": "los_olivos",
+      "osm_id": "4009664889",
+      "way_id": 89382810
+    },
+    {
+      "name": "Aeropuerto",
+      "anchor": "aeropuerto",
+      "osm_id": "95312518",
+      "way_id": 1357061708
+    },
+    {
+      "name": "SENA",
+      "anchor": "sena_urbano",
+      "osm_id": "231879411",
+      "way_id": 89050984
+    },
+    {
+      "name": "Francisco el Hombre",
+      "intersection": [
+        "carrera 7",
+        "calle 15"
+      ]
+    },
+    {
+      "name": "Cuatro Vías",
+      "intersection": [
+        "carrera 15",
+        "calle 15"
+      ]
+    },
+    {
+      "name": "Estudiantes / Calle Primera",
+      "intersection": [
+        "carrera 15",
+        "calle 1"
+      ]
+    },
+    {
+      "name": "Mercado Viejo",
+      "anchor": "mercado_viejo",
+      "osm_id": "1692418271",
+      "way_id": 89533160
+    },
+    {
+      "name": "Terminal",
+      "anchor": "terminal",
+      "osm_id": "10760104351",
+      "way_id": 1009499044
+    }
+  ],
+  "notes": [
+    "Intersections and neighborhood proxy controls are assumptions for a test route, not verified bus stops or actual turns.",
+    "The apparent backtracking via Francisco el Hombre and Cuatro Vías must be reviewed against the original route map; do not approve based on shortest path alone.",
+    "Airport control uses access road rather than airport centroid."
+  ]
+}

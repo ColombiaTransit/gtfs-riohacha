@@ -1,0 +1,73 @@
+name: Publish Riohacha research prerelease
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: riohacha-research-release-20261213
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: riohacha-RESEARCH-NOT-OFFICIAL
+          run-id: '49123911652'
+          github-token: ${{ github.token }}
+          path: release
+      - name: Check validated source and prepare release assets
+        run: |
+          python - <<'PY'
+          import json, pathlib, zipfile, csv, io, shutil
+          root=pathlib.Path("release")
+          report=json.loads((root/"validator-report/report.json").read_text())
+          assert not any(n.get("severity")=="ERROR" and n.get("totalNotices",0)>0 for n in report["notices"])
+          feed=root/"gtfs-riohacha-RESEARCH-NOT-OFFICIAL.zip"
+          with zipfile.ZipFile(feed) as z:
+              def rows(n):return list(csv.DictReader(io.StringIO(z.read(n+".txt").decode())))
+              assert {r["route_id"] for r in rows("routes")}=={"A","B"}
+              assert len(rows("stops"))==19
+              assert rows("feed_info")[0]["feed_version"].startswith("RESEARCH-UNVERIFIED-")
+              assert rows("feed_info")[0]["feed_end_date"]=="20270312"
+          shutil.make_archive("release/research-audit","zip",root_dir=root/"validator-report")
+          PY
+      - name: Publish prerelease (not latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=research-20261213
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite"
+            exit 0
+          fi
+          cat > notes.md <<'EOF'
+          ## Riohacha — preliminary research GTFS
+          Public-source reconstruction of TransPadilla routes A and B. Not an official operator feed. Route alignments, OSM boarding locations and frequencies are estimated and have not been independently verified. Route C is omitted.
+          
+          - Validity: 2026-12-13 to 2027-03-12.
+          - 2 routes, 19 distinct stop objects; 10-minute estimated headways.
+          - Service windows: 06:00–20:00 Monday–Saturday; 06:00–18:00 Sundays and Colombian holidays.
+          - Fare: COP 3000.
+          - MobilityData validator v9.0.1: 0 errors, 12 warnings (contact metadata and mixed case).
+          - Source: municipal and press reports, OpenStreetMap contributors (ODbL), GraphHopper bus routing. See source inventory and audit files.
+          - Source workflow: https://github.com/ColombiaTransit/gtfs-riohacha/actions/runs/49123911652
+          
+          **No oficial / datos estimados. No utilizar como información confirmada de viaje.** Not included in the combined ColombiaTransit feed.
+          EOF
+          gh release create "$tag" \
+            release/gtfs-riohacha-RESEARCH-NOT-OFFICIAL.zip \
+            release/shape-audit.json \
+            release/stop-selection-audit.csv \
+            release/research-input.json \
+            release/research-audit.zip \
+            --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Riohacha research GTFS — 2026-12-13" --notes-file notes.md

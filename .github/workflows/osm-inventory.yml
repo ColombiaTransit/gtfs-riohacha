@@ -5,11 +5,15 @@ on:
     paths:
       - '.github/workflows/osm-inventory.yml'
       - 'data/route_inventory.json'
+      - 'data/geographic_anchors.json'
+      - 'scripts/review_anchors.py'
   push:
     branches: [main]
     paths:
       - '.github/workflows/osm-inventory.yml'
       - 'data/route_inventory.json'
+      - 'data/geographic_anchors.json'
+      - 'scripts/review_anchors.py'
 permissions:
   contents: read
 jobs:
@@ -117,6 +121,8 @@ jobs:
                           w.writerow(row)
                           print(*row)
           PY
+      - name: Review anchor and street candidates
+        run: python scripts/review_anchors.py inventory
       - uses: actions/upload-artifact@v4
         if: always()
         with:

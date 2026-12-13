@@ -7,6 +7,8 @@ on:
       - 'data/route_inventory.json'
       - 'data/geographic_anchors.json'
       - 'scripts/review_anchors.py'
+      - 'scripts/route_a_candidate.py'
+      - 'data/route_a_candidate.json'
   push:
     branches: [main]
     paths:
@@ -14,6 +16,8 @@ on:
       - 'data/route_inventory.json'
       - 'data/geographic_anchors.json'
       - 'scripts/review_anchors.py'
+      - 'scripts/route_a_candidate.py'
+      - 'data/route_a_candidate.json'
 permissions:
   contents: read
 jobs:
@@ -123,6 +127,12 @@ jobs:
           PY
       - name: Review anchor and street candidates
         run: python scripts/review_anchors.py inventory
+      - name: Reconstruct route A research candidate
+        env:
+          GRAPHHOPPER_URL: ${{ secrets.GRAPHHOPPER_URL || vars.GRAPHHOPPER_URL }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python scripts/route_a_candidate.py inventory
       - uses: actions/upload-artifact@v4
         if: always()
         with:

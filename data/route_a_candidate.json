@@ -9,7 +9,8 @@
     "cuatro_vias": "https://es.scribd.com/document/515180671/Plan-de-Movilidad",
     "barrio_15": "https://apps.procuraduria.gov.co/gi/gi/docs/41001-23-31-000-2004-00552-01%28ap%29.htm",
     "nogales": "https://www.openstreetmap.org/node/8033731178",
-    "official_pot": "https://www.riohacha-laguajira.gov.co/Secretarias/Documents/DECRETO%20POT%202015.pdf"
+    "official_pot": "https://www.riohacha-laguajira.gov.co/Secretarias/Documents/DECRETO%20POT%202015.pdf",
+    "secondary_route_coverage": "https://www.elinformador.com.co/index.php/la-ciudad/81-distrito/352507-trans-padilla-liderara-el-regreso-del-transporte-publico-urbano-a-riohacha-con-microbuses-climatizados"
   },
   "controls": [
     {
@@ -90,11 +91,22 @@
       ]
     },
     {
-      "name": "Estudiantes / Calle Primera",
-      "intersection": [
-        "carrera 15",
-        "calle 1"
-      ]
+      "name": "Estudiantes north (provisional)",
+      "osm_node": 1037347117,
+      "point": [
+        -72.9142318,
+        11.5506695
+      ],
+      "note": "Northern candidate on named Carrera 15 from run 49113707252; not confirmed turning point."
+    },
+    {
+      "name": "Calle Primera named segment (provisional)",
+      "osm_node": 14074067876,
+      "point": [
+        -72.9037313,
+        11.5537479
+      ],
+      "note": "Nearest named Calle 1 candidate from run 49113707252; name coverage incomplete; exact coastal alignment unverified."
     },
     {
       "name": "Mercado Viejo",
@@ -113,6 +125,7 @@
     "Intersections and neighborhood proxy controls are assumptions for a test route, not verified bus stops or actual turns.",
     "The apparent backtracking via Francisco el Hombre and Cuatro Vías must be reviewed against the original route map; do not approve based on shortest path alone.",
     "Airport control uses access road rather than airport centroid.",
-    "POT identifies Calle Primera as La Marina. If named OSM roads lack a shared node, a nearest named-road node within 75 m may be used for a provisional test; record the gap and do not infer direct connectivity. Larger gaps remain blocked."
+    "POT identifies Calle Primera as La Marina. If named OSM roads lack a shared node, a nearest named-road node within 75 m may be used for a provisional test; record the gap and do not infer direct connectivity. Larger gaps remain blocked.",
+    "POT identifies the connection between Calle Primera and Carrera 15, but OSM named-road nodes are 1194.1 m apart. Separate road controls are used only for a provisional drive-time and shape test; the resulting coastal detour must be checked against route evidence."
   ]
 }

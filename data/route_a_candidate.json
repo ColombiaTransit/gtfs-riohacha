@@ -8,7 +8,8 @@
     "street_15": "https://es.scribd.com/document/522397731/Decreto-Pot-2015",
     "cuatro_vias": "https://es.scribd.com/document/515180671/Plan-de-Movilidad",
     "barrio_15": "https://apps.procuraduria.gov.co/gi/gi/docs/41001-23-31-000-2004-00552-01%28ap%29.htm",
-    "nogales": "https://www.openstreetmap.org/node/8033731178"
+    "nogales": "https://www.openstreetmap.org/node/8033731178",
+    "official_pot": "https://www.riohacha-laguajira.gov.co/Secretarias/Documents/DECRETO%20POT%202015.pdf"
   },
   "controls": [
     {
@@ -111,6 +112,7 @@
   "notes": [
     "Intersections and neighborhood proxy controls are assumptions for a test route, not verified bus stops or actual turns.",
     "The apparent backtracking via Francisco el Hombre and Cuatro Vías must be reviewed against the original route map; do not approve based on shortest path alone.",
-    "Airport control uses access road rather than airport centroid."
+    "Airport control uses access road rather than airport centroid.",
+    "POT identifies Calle Primera as La Marina. If named OSM roads lack a shared node, a nearest named-road node within 75 m may be used for a provisional test; record the gap and do not infer direct connectivity. Larger gaps remain blocked."
   ]
 }

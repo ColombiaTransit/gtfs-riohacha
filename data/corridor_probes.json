@@ -3,7 +3,10 @@
   "sources": {
     "b": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-pone-fin-a-m%C3%A1s-de-dos-d%C3%A9cadas-sin-transporte-p%C3%BAblico-organizado-en-Riohacha.aspx",
     "b_more": "https://www.elinformador.com.co/index.php/la-ciudad/81-distrito/352507-trans-padilla-liderara-el-regreso-del-transporte-publico-urbano-a-riohacha-con-microbuses-climatizados",
-    "c": "https://i0.wp.com/guajiranews.com/wp-content/uploads/2026/06/image-261.png?resize=800%2C270&ssl=1"
+    "c": "https://i0.wp.com/guajiranews.com/wp-content/uploads/2026/06/image-261.png?resize=800%2C270&ssl=1",
+    "calle_ancha": "https://www.riohacha-laguajira.gov.co/Secretarias/Documents/plan%20sectorial%20de%20Turismo%20del%20municipio%20de%20Riohacha%20V2.pdf",
+    "portal_address": "https://www.planetacolombia.com/el-portal-de-la-15-F120BC3021ED641",
+    "portal_comuna": "https://es.wikipedia.org/wiki/Estructura_urbana_de_Riohacha"
   },
   "probes": [
     {
@@ -90,6 +93,85 @@
           "4395040114",
           1157066257
         ],
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ]
+      ]
+    },
+    {
+      "id": "B_full",
+      "route": "B",
+      "description": "Full coverage hypothesis, not verified route order. Municipal sectors plus El Portal proxy at Calle 15/Carrera 25. Calle Ancha = Calle 7. The city-side exit toward Maicao is a road-name proxy, not a confirmed turn. Geography-based western sequence inferred.",
+      "controls": [
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ],
+        [
+          "las_tunas",
+          "11874657258",
+          95312416
+        ],
+        [
+          "caribe",
+          "11874657257",
+          95312525
+        ],
+        [
+          "nuevo_horizonte",
+          "11874814484",
+          53011634
+        ],
+        [
+          "jorge_perez",
+          "11875349429",
+          88777558
+        ],
+        {
+          "name": "El Portal (address proxy)",
+          "intersection": [
+            "calle 15",
+            "carrera 25"
+          ]
+        },
+        [
+          "coquivacoa",
+          "11874814480",
+          88777528
+        ],
+        {
+          "name": "Calle Ancha / Carrera 7 (proxy)",
+          "intersection": [
+            "calle 7",
+            "carrera 7"
+          ]
+        },
+        [
+          "divina_pastora",
+          "637565331",
+          89605948
+        ],
+        [
+          "parque_canones",
+          "642752647",
+          89485913
+        ],
+        {
+          "name": "Salida Maicao (city-side corridor proxy)",
+          "near_named_road": [
+            "via riohacha maicao",
+            "via maicao",
+            "riohacha maicao"
+          ],
+          "reference": [
+            -72.898,
+            11.538
+          ],
+          "max_distance_m": 1200
+        },
         [
           "terminal",
           "10760104351",

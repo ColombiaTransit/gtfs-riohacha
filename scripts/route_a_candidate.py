@@ -19,13 +19,28 @@ def main():
     def name_match(r,name):
         tags=r.get("tags",{})
         names=[norm(tags.get(k,"")) for k in ("name","alt_name")]
-        aliases={"carrera 7":{"carrera 7","avenida carrera 7","avenida francisco el hombre"},"carrera 15":{"carrera 15","avenida carrera 15","avenida de los estudiantes"},"calle 15":{"calle 15","avenida calle 15","avenida el progreso"},"calle 1":{"calle 1","calle primera","calle 1a","calle 1 a","avenida primera","la marina","avenida la marina","calle 1 la marina","calle 1a la marina","calle 1 avenida la marina","calle 1a avenida la marina"}}
+        aliases={"carrera 7":{"carrera 7","avenida carrera 7","avenida francisco el hombre"},"carrera 15":{"carrera 15","avenida carrera 15","avenida de los estudiantes"},"calle 7":{"calle 7","calle ancha","calle 7 calle ancha"},"calle 15":{"calle 15","avenida calle 15","avenida el progreso"},"calle 1":{"calle 1","calle primera","calle 1a","calle 1 a","avenida primera","la marina","avenida la marina","calle 1 la marina","calle 1a la marina","calle 1 avenida la marina","calle 1a avenida la marina"}}
         if name=="calle 1":
             return any(n in aliases[name] or re.match(r"^calle 1(?:a)? (?:avenida |av )?(?:de )?(?:la )?marina$",n) for n in names)
         return bool(set(names)&aliases.get(name,{name}))
     controls=[]
     for c in spec["controls"]:
-        if "osm_node" in c:
+        if "near_named_road" in c:
+            names={norm(n) for n in c["near_named_road"]}
+            lon,lat=c["reference"]
+            options=[]
+            for road in roads.values():
+                t=road.get("tags",{})
+                if not any(n in norm(t.get(k,"")) for n in names for k in ("name","alt_name")):continue
+                if len(road["geometry"])<2:continue
+                dist,y,x=nearest_segment((lat,lon),road["geometry"])
+                options.append((dist,road["id"],y,x))
+            if not options or min(options)[0]>c["max_distance_m"]:
+                controls.append({"name":c["name"],"error":"named corridor proxy unresolved","nearest_distance_m":round(min(options)[0],1) if options else None})
+                continue
+            dist,wid,y,x=min(options)
+            controls.append({"name":c["name"],"point":[x,y],"method":"provisional_named_corridor_proxy","osm_way":wid,"reference_distance_m":round(dist,1)})
+        elif "osm_node" in c:
             matches=[(r["id"],[g["lon"],g["lat"]]) for r in roads.values() for nid,g in zip(r.get("nodes",[]),r["geometry"]) if nid==c["osm_node"]]
             if not matches or any(gap(p,c["point"])>2 for _,p in matches):
                 controls.append({"name":c["name"],"error":"OSM node missing or moved"})

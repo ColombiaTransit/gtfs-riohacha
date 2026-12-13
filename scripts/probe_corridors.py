@@ -9,7 +9,7 @@ def main():
     manifest=json.loads(Path("data/corridor_probes.json").read_text())
     for probe in manifest["probes"]:
         prefix="probe-"+probe["id"].lower()
-        spec={"route_id":probe["route"],"output_prefix":prefix,"controls":[{"name":key,"anchor":key,"osm_id":oid,"way_id":wid} for key,oid,wid in probe["controls"]],"notes":[probe["description"],"Control order is an inference; do not treat as operator route."]}
+        spec={"route_id":probe["route"],"output_prefix":prefix,"controls":[c if isinstance(c,dict) else {"name":c[0],"anchor":c[0],"osm_id":c[1],"way_id":c[2]} for c in probe["controls"]],"notes":[probe["description"],"Control order is an inference; do not treat as operator route."]}
         p=directory/f"{prefix}-input.json"
         p.write_text(json.dumps(spec,indent=2)+"\n")
         subprocess.run([sys.executable,"scripts/route_a_candidate.py",str(directory),str(p)],check=True)

@@ -23,8 +23,9 @@ def addmonths(d,n):
     y,m=divmod(d.year*12+d.month-1+n,12)
     return date(y,m+1,min(d.day,calendar.monthrange(y,m+1)[1]))
 
-def build(data, out, start, test=False):
-    if data.get("status")!=("synthetic_test" if test else "reviewed"):
+def build(data, out, start, test=False, research=False):
+    if test and research:raise ValueError("Conflicting modes")
+    if data.get("status")!=("synthetic_test" if test else "research_estimate" if research else "reviewed"):
         raise ValueError("Only explicitly reviewed input accepted (or synthetic test mode)")
     if not test and not data.get("review_sources"):raise ValueError("Missing review sources")
     end=addmonths(start,3)-timedelta(days=1)
@@ -35,7 +36,7 @@ def build(data, out, start, test=False):
     if len({r["id"] for r in routes})!=len(routes):raise ValueError("Duplicate route id")
     tables={}
     def add(name,**row):tables.setdefault(name,[]).append(row)
-    add("agency",agency_id="transpadilla",agency_name=agency["name"],agency_url=agency["url"],agency_timezone="America/Bogota",agency_lang="es")
+    add("agency",agency_id="transpadilla",agency_name=agency["name"]+(" (estimado, no oficial)" if research else ""),agency_url=agency["url"],agency_timezone="America/Bogota",agency_lang="es")
     stop_registry={}
     for service in ("mon_sat","sun_holiday"):
         for day in (start+timedelta(days=n) for n in range((end-start).days+1)):
@@ -87,7 +88,7 @@ def build(data, out, start, test=False):
     if data.get("fare_cop") is not None:
         add("fare_attributes",fare_id="regular",price=data["fare_cop"],currency_type="COP",payment_method=0,transfers="",agency_id="transpadilla")
         for route in routes:add("fare_rules",fare_id="regular",route_id=route["id"])
-    add("feed_info",feed_publisher_name="ColombiaTransit",feed_publisher_url="https://colombiatransit.co",feed_lang="es",feed_start_date=datecode(start),feed_end_date=datecode(end),feed_version=f"{'synthetic-' if test else ''}{datecode(start)}")
+    add("feed_info",feed_publisher_name="ColombiaTransit",feed_publisher_url="https://colombiatransit.co",feed_lang="es",feed_start_date=datecode(start),feed_end_date=datecode(end),feed_version=f"{'synthetic-' if test else 'RESEARCH-UNVERIFIED-' if research else ''}{datecode(start)}")
     out.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED) as z:
         for name,rows in tables.items():
@@ -103,5 +104,6 @@ if __name__=="__main__":
     p.add_argument("--output",required=True,type=Path)
     p.add_argument("--start",type=date.fromisoformat,default=datetime.now(ZoneInfo("America/Bogota")).date())
     p.add_argument("--synthetic-test",action="store_true")
+    p.add_argument("--research",action="store_true",help="Explicit non-public research output")
     a=p.parse_args()
-    build(json.loads(a.input.read_text()),a.output,a.start,a.synthetic_test)
+    build(json.loads(a.input.read_text()),a.output,a.start,a.synthetic_test,a.research)

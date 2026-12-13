@@ -1,0 +1,77 @@
+name: Build research GTFS
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/research-feed.yml'
+      - 'scripts/prepare_research_feed.py'
+      - 'scripts/audit_research_shapes.py'
+      - 'scripts/build_gtfs.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m pip install 'holidays>=0.60,<1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: riohacha-route-candidates
+          run-id: '49117161274'
+          github-token: ${{ github.token }}
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: riohacha-osm-inventory
+          run-id: '49111754950'
+          github-token: ${{ github.token }}
+          path: osm
+      - name: Audit geometry and build provisional fixed-stop GTFS
+        run: |
+          python scripts/audit_research_shapes.py candidate build
+          python scripts/prepare_research_feed.py candidate osm build
+      - name: MobilityData GTFS Validator
+        run: |
+          python - <<'PY'
+          import json, urllib.request, pathlib
+          req=urllib.request.Request("https://api.github.com/repos/MobilityData/gtfs-validator/releases/latest",headers={"Accept":"application/vnd.github+json","User-Agent":"gtfs-riohacha"})
+          with urllib.request.urlopen(req,timeout=30) as f: release=json.load(f)
+          assets=[a for a in release["assets"] if a["name"].endswith("-cli.jar") and "validator" in a["name"].lower()]
+          if len(assets)!=1: raise RuntimeError("Expected one validator CLI jar")
+          urllib.request.urlretrieve(assets[0]["browser_download_url"],"validator.jar")
+          print("Validator:",release["tag_name"])
+          PY
+          java -jar validator.jar -i build/gtfs-riohacha-RESEARCH-NOT-OFFICIAL.zip -o build/validator-report
+      - name: Report validator findings and enforce zero errors
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib,os
+          p=pathlib.Path("build/validator-report/report.json")
+          if not p.exists(): raise SystemExit("Validator report missing")
+          notices=json.loads(p.read_text()).get("notices",[])
+          errors=0
+          for n in notices:
+              count=n.get("totalNotices",0)
+              print(n.get("severity"),n.get("code"),count)
+              if n.get("severity")=="ERROR": errors+=count
+          print("Validator errors:",errors)
+          if errors: raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riohacha-RESEARCH-NOT-OFFICIAL
+          path: build/
+          retention-days: 30
+          if-no-files-found: error

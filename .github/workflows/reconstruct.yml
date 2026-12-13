@@ -5,6 +5,8 @@ on:
       - '.github/workflows/reconstruct.yml'
       - 'scripts/route_a_candidate.py'
       - 'data/route_a_candidate.json'
+      - 'data/corridor_probes.json'
+      - 'scripts/probe_corridors.py'
   workflow_dispatch:
     inputs:
       inventory_run:
@@ -45,12 +47,16 @@ jobs:
           GRAPHHOPPER_URL: ${{ secrets.GRAPHHOPPER_URL || vars.GRAPHHOPPER_URL }}
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
-        run: python scripts/route_a_candidate.py inventory
+        run: |
+          python scripts/route_a_candidate.py inventory
+          python scripts/probe_corridors.py inventory
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: riohacha-route-candidates
           path: |
             inventory/route-a-*
+            inventory/probe-*
+            inventory/stop-proximity.csv
             inventory/source-run.txt
           retention-days: 30

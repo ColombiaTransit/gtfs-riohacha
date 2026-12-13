@@ -1,0 +1,101 @@
+{
+  "status": "research_only",
+  "sources": {
+    "b": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Alcalde-Genaro-Redondo-pone-fin-a-m%C3%A1s-de-dos-d%C3%A9cadas-sin-transporte-p%C3%BAblico-organizado-en-Riohacha.aspx",
+    "b_more": "https://www.elinformador.com.co/index.php/la-ciudad/81-distrito/352507-trans-padilla-liderara-el-regreso-del-transporte-publico-urbano-a-riohacha-con-microbuses-climatizados",
+    "c": "https://i0.wp.com/guajiranews.com/wp-content/uploads/2026/06/image-261.png?resize=800%2C270&ssl=1"
+  },
+  "probes": [
+    {
+      "id": "B_west",
+      "route": "B",
+      "description": "Hypothetical western sector connectivity only; not confirmed itinerary",
+      "controls": [
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ],
+        [
+          "coquivacoa",
+          "11874814480",
+          88777528
+        ],
+        [
+          "jorge_perez",
+          "11875349429",
+          88777558
+        ],
+        [
+          "nuevo_horizonte",
+          "11874814484",
+          53011634
+        ],
+        [
+          "caribe",
+          "11874657257",
+          95312525
+        ],
+        [
+          "las_tunas",
+          "11874657258",
+          95312416
+        ],
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ]
+      ]
+    },
+    {
+      "id": "B_centro",
+      "route": "B",
+      "description": "Hypothetical center segment; Calle Ancha, salida Maicao and El Portal still to resolve",
+      "controls": [
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ],
+        [
+          "divina_pastora",
+          "637565331",
+          89605948
+        ],
+        [
+          "parque_canones",
+          "642752647",
+          89485913
+        ],
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ]
+      ]
+    },
+    {
+      "id": "C_universidad",
+      "route": "C",
+      "description": "University out-and-back corridor only. Terminal as provisional urban reference, not confirmed C origin; urban loop and turnaround remain unresolved.",
+      "controls": [
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ],
+        [
+          "uniguajira",
+          "4395040114",
+          1157066257
+        ],
+        [
+          "terminal",
+          "10760104351",
+          1009499044
+        ]
+      ]
+    }
+  ]
+}

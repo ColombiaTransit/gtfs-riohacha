@@ -9,7 +9,10 @@ def gap(a,b):
 
 def main():
     directory=Path(sys.argv[1] if len(sys.argv)>1 else "inventory")
-    spec=json.loads(Path("data/route_a_candidate.json").read_text())
+    spec_path=Path(sys.argv[2]) if len(sys.argv)>2 else Path("data/route_a_candidate.json")
+    spec=json.loads(spec_path.read_text())
+    prefix=spec.get("output_prefix","route-a")
+    route_id=spec["route_id"]
     anchors=json.loads(Path("data/geographic_anchors.json").read_text())
     raw=json.loads((directory/"roads.json").read_text())
     roads={r["id"]:r for r in raw["elements"] if r.get("geometry") and r.get("tags",{}).get("access") not in ("private","no") and r.get("tags",{}).get("bus")!="no" and r.get("tags",{}).get("motor_vehicle")!="no"}
@@ -66,11 +69,11 @@ def main():
                 continue
             d,y,x=min(nearest_segment((lat,lon),r["geometry"]) for r in choices)
             controls.append({"name":c["name"],"point":[x,y],"anchor_snap_m":round(d,1)})
-    (directory/"route-a-controls.json").write_text(json.dumps(controls,indent=2)+"\n")
+    (directory/f"{prefix}-controls.json").write_text(json.dumps(controls,indent=2)+"\n")
     for c in controls:print("Control:",c)
     if any("error" in c for c in controls):
-        print("Route A remains blocked: incomplete controls. No geometry generated.")
-        return
+        print(f"{prefix} remains blocked: incomplete controls. No geometry generated.")
+        return False
     points=[c["point"] for c in controls]
     if points[0]!=points[-1]:raise SystemExit("Loop does not close")
     url=os.getenv("GRAPHHOPPER_URL","").strip().rstrip("/")
@@ -91,7 +94,8 @@ def main():
     coords=path["points"]["coordinates"];snaps=path["snapped_waypoints"]["coordinates"]
     if len(snaps)!=len(points) or len(coords)<2 or max(gap(a,b) for a,b in zip(points,snaps))>50 or gap(coords[0],coords[-1])>5:
         raise SystemExit("GraphHopper snap/loop check failed")
-    feature={"type":"Feature","properties":{"route_id":"A","status":"candidate_not_approved","distance_m":path["distance"],"time_ms":path["time"],"source":"OpenStreetMap contributors (ODbL), private GraphHopper bus profile","notes":spec["notes"]},"geometry":{"type":"LineString","coordinates":coords}}
-    (directory/"route-a-candidate.geojson").write_text(json.dumps(feature,indent=2)+"\n")
-    print(f"Route A research-only: {path['distance']/1000:.2f} km, {path['time']/60000:.1f} minutes drive time, {len(coords)} points; no service/headway or boarding claims.")
+    feature={"type":"Feature","properties":{"route_id":route_id,"status":"candidate_not_approved","probe_id":prefix,"distance_m":path["distance"],"time_ms":path["time"],"source":"OpenStreetMap contributors (ODbL), private GraphHopper bus profile","notes":spec["notes"]},"geometry":{"type":"LineString","coordinates":coords}}
+    (directory/f"{prefix}-candidate.geojson").write_text(json.dumps(feature,indent=2)+"\n")
+    print(f"{prefix} research-only: {path['distance']/1000:.2f} km, {path['time']/60000:.1f} minutes drive time, {len(coords)} points; no service/headway or boarding claims.")
+    return True
 if __name__=="__main__":main()

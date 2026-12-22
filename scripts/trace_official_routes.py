@@ -221,7 +221,7 @@ def build_input(net,spec,terminals,elements,inventory_run):
             if v.get("terminal"):
                 if k==len(visits)-1:head=heading(points[-2],points[-1])
                 side="E" if head<180 else "W"
-                stop=register(right_of(v["q"],points[i],points[i+1],5),head,f"terminal_calle15_{side}",spec["terminal"]["name"]+" (Calle 15)","Start point on the official map; boarding position estimated")
+                stop=register(right_of(v["q"],points[i],points[i+1],5),head,f"terminal_calle15_{side}",spec["terminal"]["name"]+" (Calle 15)","Punto de salida según el mapa oficial; posición estimada")
             else:
                 generic=not v["label"] or re.search("ruta|parada",v["label"],re.I)
                 label=v["label"]
@@ -232,7 +232,7 @@ def build_input(net,spec,terminals,elements,inventory_run):
                 pos=v["pos"] or right_of(v["q"],points[i],points[i+1],5)
                 estimated=v["id"] is None or v["id"].startswith("est_")
                 sid=v["id"] or f"est_{path[v['seg']]}_{round(head/90)%4}"
-                stop=register(pos,head,sid,label,"Estimated stop on the official route; not confirmed" if estimated else f"OSM {v['id'][4:].replace('_',' ')}; use by TransPadilla not confirmed")
+                stop=register(pos,head,sid,label,"Parada estimada sobre el recorrido oficial; sin confirmar" if estimated else f"Parada de OpenStreetMap ({v['id'][4:].replace('_',' ')}); uso por TransPadilla sin confirmar")
             if out and out[-1]["stop_id"]==stop["id"]:continue
             clock+=travel(previous,v["s"]);previous=v["s"]
             i=v["seg"]+offset
@@ -247,7 +247,7 @@ def build_input(net,spec,terminals,elements,inventory_run):
         windows={day:[dict(start=a,end=hms(int(b[:2])*3600-duration+1),headway_secs=headway)] for day,(a,b) in service["windows"].items()}
         routes.append(dict(id=route["id"],name=route["name"],color=route["color"],text_color=route["text_color"],source=spec["source"],schedule_source=service["source"],stops_source=rules["source"],coordinates=[[round(p[1],7),round(p[0],7)] for p in shape],visits=out,service=windows))
         report.append(f"{route['id']}: {cum[-1]/1000:.2f} km, {len(out)} stop visits, {duration/60:.0f} min, every {headway//60} min with {buses} buses")
-    data=dict(status="research_estimate",review_sources=[f"{spec['source']}; OSM inventory run {inventory_run}; stops, times and headways estimated"],agency=spec["agency"],fare_cop=spec["fare_cop"],routes=routes)
+    data=dict(status="estimated",review_sources=[f"{spec['source']}; OSM inventory run {inventory_run}; stops, times and headways estimated"],agency=spec["agency"],fare_cop=spec["fare_cop"],attribution=spec["attribution"],routes=routes)
     return data,report
 
 if __name__=="__main__":

@@ -1,16 +1,16 @@
-name: Build research GTFS
+name: Build GTFS
 on:
   pull_request:
     paths:
-      - '.github/workflows/research-feed.yml'
-      - 'data/research_input.json'
+      - '.github/workflows/build-gtfs.yml'
+      - 'data/feed_input.json'
       - 'scripts/build_gtfs.py'
   workflow_dispatch:
   workflow_call:
 permissions:
   contents: read
 jobs:
-  research:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,9 +25,9 @@ jobs:
       - run: python -m pip install 'holidays>=0.60,<1'
       - name: Build provisional fixed-stop GTFS from the committed input
         run: |
-          python scripts/build_gtfs.py --research \
-            --input data/research_input.json \
-            --output build/gtfs-riohacha-RESEARCH-NOT-OFFICIAL.zip
+          python scripts/build_gtfs.py --estimated \
+            --input data/feed_input.json \
+            --output build/gtfs-riohacha.zip
       - name: MobilityData GTFS Validator
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,7 +45,7 @@ jobs:
             fi
             sleep $((attempt * 20))
           done
-          java -jar validator.jar -i build/gtfs-riohacha-RESEARCH-NOT-OFFICIAL.zip -o build/validator-report
+          java -jar validator.jar -i build/gtfs-riohacha.zip -o build/validator-report
       - name: Report validator findings and enforce zero errors
         if: always()
         run: |
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: riohacha-RESEARCH-NOT-OFFICIAL
+          name: gtfs-riohacha
           path: build/
           retention-days: 30
           if-no-files-found: error

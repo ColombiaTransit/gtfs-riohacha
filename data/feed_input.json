@@ -1,13 +1,17 @@
 {
- "status": "research_estimate",
+ "status": "estimated",
  "review_sources": [
   "Official TransPadilla maps, see research/official-route-maps.md; OSM inventory run 51051546619; stops, times and headways estimated"
  ],
  "agency": {
-  "name": "Transportes Padilla S.A.S.",
+  "name": "TransPadilla",
   "url": "https://linktr.ee/transpadilla.co"
  },
  "fare_cop": 3000,
+ "attribution": {
+  "organization_name": "OpenStreetMap contributors (ODbL)",
+  "attribution_url": "https://www.openstreetmap.org/copyright"
+ },
  "routes": [
   {
    "id": "A",
@@ -1176,7 +1180,7 @@
      "shape_index": 0,
      "arrival_secs": 0,
      "departure_secs": 0,
-     "source": "Start point on the official map; boarding position estimated"
+     "source": "Punto de salida según el mapa oficial; posición estimada"
     },
     {
      "stop_id": "est_1036701811_1",
@@ -1186,7 +1190,7 @@
      "shape_index": 8,
      "arrival_secs": 91,
      "departure_secs": 101,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036713281_2",
@@ -1196,7 +1200,7 @@
      "shape_index": 13,
      "arrival_secs": 168,
      "departure_secs": 178,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1104014770_2",
@@ -1206,7 +1210,7 @@
      "shape_index": 22,
      "arrival_secs": 243,
      "departure_secs": 253,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036713296_2",
@@ -1216,7 +1220,7 @@
      "shape_index": 31,
      "arrival_secs": 327,
      "departure_secs": 337,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037232549_2",
@@ -1226,7 +1230,7 @@
      "shape_index": 38,
      "arrival_secs": 412,
      "departure_secs": 422,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_2053906293_2",
@@ -1236,7 +1240,7 @@
      "shape_index": 49,
      "arrival_secs": 495,
      "departure_secs": 505,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037270320_2",
@@ -1246,7 +1250,7 @@
      "shape_index": 62,
      "arrival_secs": 581,
      "departure_secs": 591,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1825900647_2",
@@ -1256,7 +1260,7 @@
      "shape_index": 71,
      "arrival_secs": 640,
      "departure_secs": 650,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1825900602_2",
@@ -1266,7 +1270,7 @@
      "shape_index": 77,
      "arrival_secs": 683,
      "departure_secs": 693,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_7791944583_3",
@@ -1276,7 +1280,7 @@
      "shape_index": 97,
      "arrival_secs": 886,
      "departure_secs": 896,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_6403124967_3",
@@ -1286,7 +1290,7 @@
      "shape_index": 99,
      "arrival_secs": 942,
      "departure_secs": 952,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036708064_0",
@@ -1296,7 +1300,7 @@
      "shape_index": 105,
      "arrival_secs": 1020,
      "departure_secs": 1030,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1825900593_0",
@@ -1306,7 +1310,7 @@
      "shape_index": 124,
      "arrival_secs": 1170,
      "departure_secs": 1180,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_9295659371_0",
@@ -1316,7 +1320,7 @@
      "shape_index": 132,
      "arrival_secs": 1254,
      "departure_secs": 1264,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_9393996270_0",
@@ -1326,7 +1330,7 @@
      "shape_index": 144,
      "arrival_secs": 1338,
      "departure_secs": 1348,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036708063_0",
@@ -1336,7 +1340,7 @@
      "shape_index": 152,
      "arrival_secs": 1424,
      "departure_secs": 1434,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036713243_3",
@@ -1346,7 +1350,7 @@
      "shape_index": 160,
      "arrival_secs": 1503,
      "departure_secs": 1513,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036696329_3",
@@ -1356,7 +1360,7 @@
      "shape_index": 164,
      "arrival_secs": 1569,
      "departure_secs": 1579,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036696328_3",
@@ -1366,7 +1370,7 @@
      "shape_index": 168,
      "arrival_secs": 1650,
      "departure_secs": 1660,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1033451145_3",
@@ -1376,7 +1380,7 @@
      "shape_index": 173,
      "arrival_secs": 1738,
      "departure_secs": 1748,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1033448222_0",
@@ -1386,7 +1390,7 @@
      "shape_index": 177,
      "arrival_secs": 1830,
      "departure_secs": 1840,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1033321436_3",
@@ -1396,7 +1400,7 @@
      "shape_index": 185,
      "arrival_secs": 1897,
      "departure_secs": 1907,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1033374050_3",
@@ -1406,7 +1410,7 @@
      "shape_index": 187,
      "arrival_secs": 1965,
      "departure_secs": 1975,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_3961563879_1",
@@ -1416,7 +1420,7 @@
      "shape_index": 193,
      "arrival_secs": 2054,
      "departure_secs": 2064,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_4083920195_1",
@@ -1426,7 +1430,7 @@
      "shape_index": 202,
      "arrival_secs": 2127,
      "departure_secs": 2137,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109599",
@@ -1436,7 +1440,7 @@
      "shape_index": 211,
      "arrival_secs": 2206,
      "departure_secs": 2216,
-     "source": "OSM node 4268109599; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109599); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109601",
@@ -1446,7 +1450,7 @@
      "shape_index": 216,
      "arrival_secs": 2283,
      "departure_secs": 2293,
-     "source": "OSM node 4268109601; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109601); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1037800288_0",
@@ -1456,7 +1460,7 @@
      "shape_index": 221,
      "arrival_secs": 2355,
      "departure_secs": 2365,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037347164_0",
@@ -1466,7 +1470,7 @@
      "shape_index": 228,
      "arrival_secs": 2443,
      "departure_secs": 2453,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037347138_0",
@@ -1476,7 +1480,7 @@
      "shape_index": 240,
      "arrival_secs": 2519,
      "departure_secs": 2529,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_5991967729",
@@ -1486,7 +1490,7 @@
      "shape_index": 250,
      "arrival_secs": 2601,
      "departure_secs": 2611,
-     "source": "OSM node 5991967729; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 5991967729); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1037681099_2",
@@ -1496,7 +1500,7 @@
      "shape_index": 265,
      "arrival_secs": 2686,
      "departure_secs": 2696,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037987026_2",
@@ -1506,7 +1510,7 @@
      "shape_index": 271,
      "arrival_secs": 2760,
      "departure_secs": 2770,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268063790",
@@ -1516,7 +1520,7 @@
      "shape_index": 283,
      "arrival_secs": 2852,
      "departure_secs": 2862,
-     "source": "OSM node 4268063790; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268063790); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "terminal_calle15_W",
@@ -1526,7 +1530,7 @@
      "shape_index": 286,
      "arrival_secs": 2910,
      "departure_secs": 2910,
-     "source": "Start point on the official map; boarding position estimated"
+     "source": "Punto de salida según el mapa oficial; posición estimada"
     }
    ],
    "service": {
@@ -2517,7 +2521,7 @@
      "shape_index": 0,
      "arrival_secs": 0,
      "departure_secs": 0,
-     "source": "Start point on the official map; boarding position estimated"
+     "source": "Punto de salida según el mapa oficial; posición estimada"
     },
     {
      "stop_id": "est_7788287122_3",
@@ -2527,7 +2531,7 @@
      "shape_index": 7,
      "arrival_secs": 56,
      "departure_secs": 66,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109600",
@@ -2537,7 +2541,7 @@
      "shape_index": 11,
      "arrival_secs": 119,
      "departure_secs": 129,
-     "source": "OSM node 4268109600; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109600); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_9393970248_2",
@@ -2547,7 +2551,7 @@
      "shape_index": 22,
      "arrival_secs": 207,
      "departure_secs": 217,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1105557600_2",
@@ -2557,7 +2561,7 @@
      "shape_index": 28,
      "arrival_secs": 281,
      "departure_secs": 291,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1105558523_3",
@@ -2567,7 +2571,7 @@
      "shape_index": 33,
      "arrival_secs": 358,
      "departure_secs": 368,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_9292997444_3",
@@ -2577,7 +2581,7 @@
      "shape_index": 37,
      "arrival_secs": 436,
      "departure_secs": 446,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1105559195_2",
@@ -2587,7 +2591,7 @@
      "shape_index": 44,
      "arrival_secs": 516,
      "departure_secs": 526,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1105559229_3",
@@ -2597,7 +2601,7 @@
      "shape_index": 48,
      "arrival_secs": 587,
      "departure_secs": 597,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1825900824_1",
@@ -2607,7 +2611,7 @@
      "shape_index": 56,
      "arrival_secs": 696,
      "departure_secs": 706,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1105558478_1",
@@ -2617,7 +2621,7 @@
      "shape_index": 67,
      "arrival_secs": 799,
      "departure_secs": 809,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_3924607246_0",
@@ -2627,7 +2631,7 @@
      "shape_index": 75,
      "arrival_secs": 877,
      "departure_secs": 887,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109612",
@@ -2637,7 +2641,7 @@
      "shape_index": 83,
      "arrival_secs": 971,
      "departure_secs": 981,
-     "source": "OSM node 4268109612; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109612); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109614",
@@ -2647,7 +2651,7 @@
      "shape_index": 88,
      "arrival_secs": 1057,
      "departure_secs": 1067,
-     "source": "OSM node 4268109614; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109614); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109615",
@@ -2657,7 +2661,7 @@
      "shape_index": 91,
      "arrival_secs": 1114,
      "departure_secs": 1124,
-     "source": "OSM node 4268109615; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109615); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1882088687_1",
@@ -2667,7 +2671,7 @@
      "shape_index": 99,
      "arrival_secs": 1189,
      "departure_secs": 1199,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109601",
@@ -2677,7 +2681,7 @@
      "shape_index": 108,
      "arrival_secs": 1290,
      "departure_secs": 1300,
-     "source": "OSM node 4268109601; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109601); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1037800188_0",
@@ -2687,7 +2691,7 @@
      "shape_index": 113,
      "arrival_secs": 1387,
      "departure_secs": 1397,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037347143_1",
@@ -2697,7 +2701,7 @@
      "shape_index": 119,
      "arrival_secs": 1488,
      "departure_secs": 1498,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037680562_1",
@@ -2707,7 +2711,7 @@
      "shape_index": 122,
      "arrival_secs": 1557,
      "departure_secs": 1567,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_6131507169",
@@ -2717,7 +2721,7 @@
      "shape_index": 134,
      "arrival_secs": 1638,
      "departure_secs": 1648,
-     "source": "OSM node 6131507169; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 6131507169); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1038515560_0",
@@ -2727,7 +2731,7 @@
      "shape_index": 144,
      "arrival_secs": 1697,
      "departure_secs": 1707,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_14074067876_2",
@@ -2737,7 +2741,7 @@
      "shape_index": 153,
      "arrival_secs": 1770,
      "departure_secs": 1780,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1038589379_2",
@@ -2747,7 +2751,7 @@
      "shape_index": 160,
      "arrival_secs": 1849,
      "departure_secs": 1859,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1038589598_2",
@@ -2757,7 +2761,7 @@
      "shape_index": 170,
      "arrival_secs": 1931,
      "departure_secs": 1941,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_9314506427_1",
@@ -2767,7 +2771,7 @@
      "shape_index": 175,
      "arrival_secs": 2000,
      "departure_secs": 2010,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268047579",
@@ -2777,7 +2781,7 @@
      "shape_index": 182,
      "arrival_secs": 2045,
      "departure_secs": 2055,
-     "source": "OSM node 4268047579; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268047579); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1104016710_2",
@@ -2787,7 +2791,7 @@
      "shape_index": 194,
      "arrival_secs": 2149,
      "departure_secs": 2159,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1104015748_3",
@@ -2797,7 +2801,7 @@
      "shape_index": 203,
      "arrival_secs": 2228,
      "departure_secs": 2238,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_4117681870_3",
@@ -2807,7 +2811,7 @@
      "shape_index": 209,
      "arrival_secs": 2315,
      "departure_secs": 2325,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036701800_0",
@@ -2817,7 +2821,7 @@
      "shape_index": 218,
      "arrival_secs": 2424,
      "departure_secs": 2434,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036701785_0",
@@ -2827,7 +2831,7 @@
      "shape_index": 223,
      "arrival_secs": 2501,
      "departure_secs": 2511,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036701782_0",
@@ -2837,7 +2841,7 @@
      "shape_index": 229,
      "arrival_secs": 2578,
      "departure_secs": 2588,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268063790",
@@ -2847,7 +2851,7 @@
      "shape_index": 234,
      "arrival_secs": 2658,
      "departure_secs": 2668,
-     "source": "OSM node 4268063790; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268063790); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "terminal_calle15_W",
@@ -2857,7 +2861,7 @@
      "shape_index": 237,
      "arrival_secs": 2716,
      "departure_secs": 2716,
-     "source": "Start point on the official map; boarding position estimated"
+     "source": "Punto de salida según el mapa oficial; posición estimada"
     }
    ],
    "service": {
@@ -4476,7 +4480,7 @@
      "shape_index": 0,
      "arrival_secs": 0,
      "departure_secs": 0,
-     "source": "Start point on the official map; boarding position estimated"
+     "source": "Punto de salida según el mapa oficial; posición estimada"
     },
     {
      "stop_id": "est_1036701811_1",
@@ -4486,7 +4490,7 @@
      "shape_index": 8,
      "arrival_secs": 91,
      "departure_secs": 101,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037987034_0",
@@ -4496,7 +4500,7 @@
      "shape_index": 14,
      "arrival_secs": 177,
      "departure_secs": 187,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1037800245_0",
@@ -4506,7 +4510,7 @@
      "shape_index": 20,
      "arrival_secs": 246,
      "departure_secs": 256,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_6131507169",
@@ -4516,7 +4520,7 @@
      "shape_index": 32,
      "arrival_secs": 328,
      "departure_secs": 338,
-     "source": "OSM node 6131507169; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 6131507169); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1037680921_3",
@@ -4526,7 +4530,7 @@
      "shape_index": 44,
      "arrival_secs": 397,
      "departure_secs": 407,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268047574",
@@ -4536,7 +4540,7 @@
      "shape_index": 61,
      "arrival_secs": 486,
      "departure_secs": 496,
-     "source": "OSM node 4268047574; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268047574); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4255036279",
@@ -4546,7 +4550,7 @@
      "shape_index": 69,
      "arrival_secs": 580,
      "departure_secs": 590,
-     "source": "OSM node 4255036279; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4255036279); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4255036280",
@@ -4556,7 +4560,7 @@
      "shape_index": 76,
      "arrival_secs": 642,
      "departure_secs": 652,
-     "source": "OSM node 4255036280; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4255036280); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109603",
@@ -4566,7 +4570,7 @@
      "shape_index": 80,
      "arrival_secs": 706,
      "departure_secs": 716,
-     "source": "OSM node 4268109603; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109603); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109605",
@@ -4576,7 +4580,7 @@
      "shape_index": 87,
      "arrival_secs": 770,
      "departure_secs": 780,
-     "source": "OSM node 4268109605; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109605); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109608",
@@ -4586,7 +4590,7 @@
      "shape_index": 97,
      "arrival_secs": 885,
      "departure_secs": 895,
-     "source": "OSM node 4268109608; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109608); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109609",
@@ -4596,7 +4600,7 @@
      "shape_index": 101,
      "arrival_secs": 957,
      "departure_secs": 967,
-     "source": "OSM node 4268109609; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109609); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268109610",
@@ -4606,7 +4610,7 @@
      "shape_index": 106,
      "arrival_secs": 1012,
      "departure_secs": 1022,
-     "source": "OSM node 4268109610; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268109610); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_1030339262_2",
@@ -4616,7 +4620,7 @@
      "shape_index": 113,
      "arrival_secs": 1090,
      "departure_secs": 1100,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_3924607232_2",
@@ -4626,7 +4630,7 @@
      "shape_index": 117,
      "arrival_secs": 1161,
      "departure_secs": 1171,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1033462580_1",
@@ -4636,7 +4640,7 @@
      "shape_index": 127,
      "arrival_secs": 1240,
      "departure_secs": 1250,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1033476957_1",
@@ -4646,7 +4650,7 @@
      "shape_index": 131,
      "arrival_secs": 1313,
      "departure_secs": 1323,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1105557827_1",
@@ -4656,7 +4660,7 @@
      "shape_index": 138,
      "arrival_secs": 1391,
      "departure_secs": 1401,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_3911079199_1",
@@ -4666,7 +4670,7 @@
      "shape_index": 146,
      "arrival_secs": 1462,
      "departure_secs": 1472,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "est_1036675389_1",
@@ -4676,7 +4680,7 @@
      "shape_index": 156,
      "arrival_secs": 1545,
      "departure_secs": 1555,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "terminal_calle15_E",
@@ -4686,7 +4690,7 @@
      "shape_index": 161,
      "arrival_secs": 1628,
      "departure_secs": 1638,
-     "source": "Start point on the official map; boarding position estimated"
+     "source": "Punto de salida según el mapa oficial; posición estimada"
     },
     {
      "stop_id": "est_1036701811_1",
@@ -4696,7 +4700,7 @@
      "shape_index": 170,
      "arrival_secs": 1728,
      "departure_secs": 1738,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268063588",
@@ -4706,7 +4710,7 @@
      "shape_index": 199,
      "arrival_secs": 1828,
      "departure_secs": 1838,
-     "source": "OSM node 4268063588; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268063588); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_9314506427_1",
@@ -4716,7 +4720,7 @@
      "shape_index": 206,
      "arrival_secs": 1903,
      "departure_secs": 1913,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268047579",
@@ -4726,7 +4730,7 @@
      "shape_index": 214,
      "arrival_secs": 1951,
      "departure_secs": 1961,
-     "source": "OSM node 4268047579; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268047579); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_uniguajira",
@@ -4736,7 +4740,7 @@
      "shape_index": 277,
      "arrival_secs": 2403,
      "departure_secs": 2413,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268047578",
@@ -4746,7 +4750,7 @@
      "shape_index": 338,
      "arrival_secs": 2830,
      "departure_secs": 2840,
-     "source": "OSM node 4268047578; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268047578); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "est_9314506427_3",
@@ -4756,7 +4760,7 @@
      "shape_index": 351,
      "arrival_secs": 2900,
      "departure_secs": 2910,
-     "source": "Estimated stop on the official route; not confirmed"
+     "source": "Parada estimada sobre el recorrido oficial; sin confirmar"
     },
     {
      "stop_id": "osm_node_4268063588",
@@ -4766,7 +4770,7 @@
      "shape_index": 359,
      "arrival_secs": 2979,
      "departure_secs": 2989,
-     "source": "OSM node 4268063588; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268063588); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268063789",
@@ -4776,7 +4780,7 @@
      "shape_index": 375,
      "arrival_secs": 3049,
      "departure_secs": 3059,
-     "source": "OSM node 4268063789; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268063789); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "osm_node_4268063790",
@@ -4786,7 +4790,7 @@
      "shape_index": 391,
      "arrival_secs": 3132,
      "departure_secs": 3142,
-     "source": "OSM node 4268063790; use by TransPadilla not confirmed"
+     "source": "Parada de OpenStreetMap (node 4268063790); uso por TransPadilla sin confirmar"
     },
     {
      "stop_id": "terminal_calle15_W",
@@ -4796,7 +4800,7 @@
      "shape_index": 394,
      "arrival_secs": 3191,
      "departure_secs": 3191,
-     "source": "Start point on the official map; boarding position estimated"
+     "source": "Punto de salida según el mapa oficial; posición estimada"
     }
    ],
    "service": {

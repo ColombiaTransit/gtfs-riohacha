@@ -25,7 +25,8 @@ To make new estimates, run *OSM transit inventory* on `main`, then *Reconstruct 
 
 ## Next steps
 
-- Obtain the complete Resolución 1501 of 22 December 2023 and current route maps (especially C); check whether the operational routes differ from the authorization.
+- Request the complete Resolución 1501 of 22 December 2023 from Instramd and check whether the operational routes differ from the authorization. The [official maps of routes A, B and C](research/official-route-maps.md) have been found; the resolution is not online.
+- Redraw routes A and B and add route C from the official maps.
 - Inventory OSM stops, route relations and named streets; independently verify stop-to-route association and sequence.
 - Reconstruct bus-compatible street geometry and travel times using verified waypoints, not straight lines between neighborhoods.
 - Confirm actual headways, fleet allocation after C, last departures and holiday schedule. Use Python holidays for Colombia when building the feed.

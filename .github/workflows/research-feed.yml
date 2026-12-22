@@ -41,16 +41,22 @@ jobs:
           python scripts/audit_research_shapes.py candidate build
           python scripts/prepare_research_feed.py candidate osm build
       - name: MobilityData GTFS Validator
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python - <<'PY'
-          import json, urllib.request, pathlib
-          req=urllib.request.Request("https://api.github.com/repos/MobilityData/gtfs-validator/releases/latest",headers={"Accept":"application/vnd.github+json","User-Agent":"gtfs-riohacha"})
-          with urllib.request.urlopen(req,timeout=30) as f: release=json.load(f)
-          assets=[a for a in release["assets"] if a["name"].endswith("-cli.jar") and "validator" in a["name"].lower()]
-          if len(assets)!=1: raise RuntimeError("Expected one validator CLI jar")
-          urllib.request.urlretrieve(assets[0]["browser_download_url"],"validator.jar")
-          print("Validator:",release["tag_name"])
-          PY
+          # Authenticated: anonymous API calls share a rate limit per runner IP.
+          for attempt in 1 2 3; do
+            gh release download \
+              --repo MobilityData/gtfs-validator \
+              --pattern '*-cli.jar' \
+              --output validator.jar \
+              --clobber && break
+            if [ "$attempt" = 3 ]; then
+              echo "::error::Could not download gtfs-validator"
+              exit 1
+            fi
+            sleep $((attempt * 20))
+          done
           java -jar validator.jar -i build/gtfs-riohacha-RESEARCH-NOT-OFFICIAL.zip -o build/validator-report
       - name: Report validator findings and enforce zero errors
         if: always()

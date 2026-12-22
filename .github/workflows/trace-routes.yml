@@ -62,11 +62,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'holidays>=0.60,<1'
-      # Not used by the feed build until reviewed and committed as data/research_input.json.
-      - name: Prepare new research input for review
+      # Not used by the feed build until reviewed and committed as data/feed_input.json.
+      - name: Prepare new feed input for review
         run: |
-          python scripts/trace_official_routes.py inventory data/official_routes.json build/research-input.json
-          python scripts/build_gtfs.py --research --input build/research-input.json --output build/gtfs-from-new-input.zip
+          python scripts/trace_official_routes.py inventory data/official_routes.json build/feed_input.json
+          python scripts/build_gtfs.py --estimated --input build/feed_input.json --output build/gtfs-from-new-input.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:

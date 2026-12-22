@@ -1,7 +1,8 @@
 {
   "source": "Official TransPadilla maps, see research/official-route-maps.md",
   "terminal": {"stop_id": "osm_node_10760104351", "name": "Terminal de Transportes de Riohacha", "point": [11.5407389, -72.9112715], "street": "Calle 15"},
-  "agency": {"name": "Transportes Padilla S.A.S.", "url": "https://linktr.ee/transpadilla.co"},
+  "attribution": {"organization_name": "OpenStreetMap contributors (ODbL)", "attribution_url": "https://www.openstreetmap.org/copyright"},
+  "agency": {"name": "TransPadilla", "url": "https://linktr.ee/transpadilla.co"},
   "fare_cop": 3000,
   "stops": {
     "source": "OSM stops along the route where available, otherwise estimated at crossings; none confirmed by the operator",

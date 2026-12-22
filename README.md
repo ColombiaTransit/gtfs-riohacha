@@ -2,7 +2,11 @@
 
 Independent GTFS reconstruction for the urban bus network of Riohacha, La Guajira, Colombia (TransPadilla).
 
-**Research stage — not a passenger-ready GTFS feed.** Three routes are documented as having entered operation; five were authorized in 2023. The alignments of A, B and C come from the operator's own maps. No stop list, timetable or observed headways are available yet.
+**Download:** https://github.com/ColombiaTransit/gtfs-riohacha/releases/latest/download/gtfs-riohacha.zip
+
+This feed is unofficial. The alignments of routes A, B and C come from the operator's own maps. **Stops, run times and headways are estimates**, because the operator has not published a stop list or timetable. The [release notes](https://github.com/ColombiaTransit/gtfs-riohacha/releases/latest) list all assumptions.
+
+Five routes were authorized in 2023; three are known to operate.
 
 ## Operating baseline
 
@@ -14,20 +18,20 @@ The [authorization report](https://guajiranews.com/actualidad-politica/exalcalde
 
 ## Building the feed
 
-The routes follow the [official TransPadilla maps](research/official-route-maps.md) of routes A, B and C. `data/official_routes.json` lists the streets of each route and the assumptions for stops, speed and headways. `scripts/trace_official_routes.py` traces them over OpenStreetMap and writes `data/research_input.json`: shapes, stops, times and headways. **Stops, times and headways are estimates.** The workflow *Build research GTFS* builds and validates the feed from that file, so it does not depend on artifacts from earlier runs. To build locally:
+The routes follow the [official TransPadilla maps](research/official-route-maps.md) of routes A, B and C. `data/official_routes.json` lists the streets of each route and the assumptions for stops, speed and headways. `scripts/trace_official_routes.py` traces them over OpenStreetMap and writes `data/feed_input.json`: shapes, stops, times and headways. **Stops, times and headways are estimates.** The workflow *Build GTFS* builds and validates the feed from that file, so it does not depend on artifacts from earlier runs. To build locally:
 
 ```sh
 pip install 'holidays>=0.60,<1'
-python scripts/build_gtfs.py --research --input data/research_input.json --output build/gtfs.zip
+python scripts/build_gtfs.py --estimated --input data/feed_input.json --output build/gtfs.zip
 ```
 
 To trace the routes again, for example after a change in `data/official_routes.json` or OpenStreetMap:
 
 1. Run *OSM transit inventory* on `main`.
 2. Run *Trace official routes*.
-3. Review `research-input.json` in its artifact and commit it as `data/research_input.json`.
+3. Review `feed_input.json` in its artifact and commit it as `data/feed_input.json`.
 
-To publish a new [prerelease](https://github.com/ColombiaTransit/gtfs-riohacha/releases), run *Publish Riohacha research prerelease*. It builds and validates the feed first, and never overwrites a release from the same day.
+*Release GTFS* builds, validates and publishes the feed. It runs when the feed input or the builder changes on `main`, and every month, because the calendar covers three months from the build date. The download address stays the same.
 
 ## Next steps
 

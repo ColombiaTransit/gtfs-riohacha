@@ -3,7 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/build_gtfs.py'
-      - 'tests/test_build_gtfs.py'
+      - 'scripts/trace_official_routes.py'
+      - 'tests/**'
       - '.github/workflows/test-gtfs.yml'
   workflow_dispatch:
 permissions:

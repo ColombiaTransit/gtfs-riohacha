@@ -2,7 +2,7 @@
 
 Independent GTFS reconstruction for the urban bus network of Riohacha, La Guajira, Colombia (TransPadilla).
 
-**Research stage — not a passenger-ready GTFS feed.** Three routes are documented as having entered operation; five were authorized in 2023. No complete alignments, stop sequences or observed headways have been verified yet.
+**Research stage — not a passenger-ready GTFS feed.** Three routes are documented as having entered operation; five were authorized in 2023. The alignments of A, B and C come from the operator's own maps. No stop list, timetable or observed headways are available yet.
 
 ## Operating baseline
 
@@ -14,7 +14,7 @@ The [authorization report](https://guajiranews.com/actualidad-politica/exalcalde
 
 ## Building the feed
 
-`data/research_input.json` holds the reviewed estimates for routes A and B: shapes, stops, times and headways. The workflow *Build research GTFS* builds and validates the feed from that file, so it does not depend on artifacts from earlier runs. To build locally:
+The routes follow the [official TransPadilla maps](research/official-route-maps.md) of routes A, B and C. `data/official_routes.json` lists the streets of each route and the assumptions for stops, speed and headways. `scripts/trace_official_routes.py` traces them over OpenStreetMap and writes `data/research_input.json`: shapes, stops, times and headways. **Stops, times and headways are estimates.** The workflow *Build research GTFS* builds and validates the feed from that file, so it does not depend on artifacts from earlier runs. To build locally:
 
 ```sh
 pip install 'holidays>=0.60,<1'
@@ -26,7 +26,7 @@ To make new estimates, run *OSM transit inventory* on `main`, then *Reconstruct 
 ## Next steps
 
 - Request the complete Resolución 1501 of 22 December 2023 from Instramd and check whether the operational routes differ from the authorization. The [official maps of routes A, B and C](research/official-route-maps.md) have been found; the resolution is not online.
-- Redraw routes A and B and add route C from the official maps.
+- Replace the estimated stops, run times and headways with observed or official data.
 - Inventory OSM stops, route relations and named streets; independently verify stop-to-route association and sequence.
 - Reconstruct bus-compatible street geometry and travel times using verified waypoints, not straight lines between neighborhoods.
 - Confirm actual headways, fleet allocation after C, last departures and holiday schedule. Use Python holidays for Colombia when building the feed.

@@ -9,8 +9,8 @@ on:
       - 'scripts/probe_corridors.py'
       - 'scripts/service_scenarios.py'
       - 'scripts/review_stop_passages.py'
-      - 'scripts/audit_research_shapes.py'
-      - 'scripts/prepare_research_feed.py'
+      - 'scripts/trace_official_routes.py'
+      - 'data/official_routes.json'
       - 'data/service_assumptions.json'
   workflow_dispatch:
     inputs:
@@ -83,8 +83,8 @@ jobs:
       # Not used by the feed build until reviewed and committed as data/research_input.json.
       - name: Prepare new research input for review
         run: |
-          python scripts/audit_research_shapes.py inventory build
-          python scripts/prepare_research_feed.py inventory inventory build
+          python scripts/trace_official_routes.py inventory data/official_routes.json build/research-input.json
+          python scripts/build_gtfs.py --research --input build/research-input.json --output build/gtfs-from-new-input.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:

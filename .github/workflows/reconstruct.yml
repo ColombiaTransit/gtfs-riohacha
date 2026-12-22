@@ -9,13 +9,15 @@ on:
       - 'scripts/probe_corridors.py'
       - 'scripts/service_scenarios.py'
       - 'scripts/review_stop_passages.py'
+      - 'scripts/audit_research_shapes.py'
+      - 'scripts/prepare_research_feed.py'
       - 'data/service_assumptions.json'
   workflow_dispatch:
     inputs:
       inventory_run:
-        description: Successful OSM inventory workflow run ID
-        required: true
-        default: '49111754950'
+        description: OSM inventory run ID (empty = latest successful run)
+        required: false
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -25,15 +27,32 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Find OSM inventory run
+        id: inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.inventory_run }}
+        run: |
+          run="$REQUESTED"
+          if [ -z "$run" ]; then
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=riohacha-osm-inventory&per_page=100" \
+              --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")] | max_by(.created_at) | .workflow_run.id // empty')
+          fi
+          if [ -z "$run" ]; then
+            echo "::error::No OSM inventory available. Run the 'OSM transit inventory' workflow on main first."
+            exit 1
+          fi
+          echo "Using inventory run $run"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           name: riohacha-osm-inventory
-          run-id: ${{ inputs.inventory_run || '49111754950' }}
+          run-id: ${{ steps.inventory.outputs.run }}
           github-token: ${{ github.token }}
           path: inventory
       - name: Validate source snapshot
         env:
-          INVENTORY_RUN: ${{ inputs.inventory_run || '49111754950' }}
+          INVENTORY_RUN: ${{ steps.inventory.outputs.run }}
         run: |
           python - <<'PY'
           import json, os
@@ -61,6 +80,11 @@ jobs:
         run: |
           python -m pip install holidays
           python scripts/service_scenarios.py --inventory inventory
+      # Not used by the feed build until reviewed and committed as data/research_input.json.
+      - name: Prepare new research input for review
+        run: |
+          python scripts/audit_research_shapes.py inventory build
+          python scripts/prepare_research_feed.py inventory inventory build
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,4 +96,5 @@ jobs:
             inventory/stop-passages-review.csv
             inventory/research-*.csv
             inventory/source-run.txt
+            build/
           retention-days: 30

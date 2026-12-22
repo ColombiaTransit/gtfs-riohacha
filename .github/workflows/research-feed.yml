@@ -3,13 +3,11 @@ on:
   pull_request:
     paths:
       - '.github/workflows/research-feed.yml'
-      - 'scripts/prepare_research_feed.py'
-      - 'scripts/audit_research_shapes.py'
+      - 'data/research_input.json'
       - 'scripts/build_gtfs.py'
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -24,22 +22,11 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: python -m pip install 'holidays>=0.60,<1'
-      - uses: actions/download-artifact@v4
-        with:
-          name: riohacha-route-candidates
-          run-id: '49117161274'
-          github-token: ${{ github.token }}
-          path: candidate
-      - uses: actions/download-artifact@v4
-        with:
-          name: riohacha-osm-inventory
-          run-id: '49111754950'
-          github-token: ${{ github.token }}
-          path: osm
-      - name: Audit geometry and build provisional fixed-stop GTFS
+      - name: Build provisional fixed-stop GTFS from the committed input
         run: |
-          python scripts/audit_research_shapes.py candidate build
-          python scripts/prepare_research_feed.py candidate osm build
+          python scripts/build_gtfs.py --research \
+            --input data/research_input.json \
+            --output build/gtfs-riohacha-RESEARCH-NOT-OFFICIAL.zip
       - name: MobilityData GTFS Validator
         env:
           GH_TOKEN: ${{ github.token }}

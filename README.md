@@ -21,15 +21,19 @@ pip install 'holidays>=0.60,<1'
 python scripts/build_gtfs.py --research --input data/research_input.json --output build/gtfs.zip
 ```
 
-To make new estimates, run *OSM transit inventory* on `main`, then *Reconstruct route candidates*. Review `build/research-input.json` in its artifact before committing it as `data/research_input.json`.
+To trace the routes again, for example after a change in `data/official_routes.json` or OpenStreetMap:
+
+1. Run *OSM transit inventory* on `main`.
+2. Run *Trace official routes*.
+3. Review `research-input.json` in its artifact and commit it as `data/research_input.json`.
+
+To publish a new [prerelease](https://github.com/ColombiaTransit/gtfs-riohacha/releases), run *Publish Riohacha research prerelease*. It builds and validates the feed first, and never overwrites a release from the same day.
 
 ## Next steps
 
 - Request the complete Resolución 1501 of 22 December 2023 from Instramd and check whether the operational routes differ from the authorization. The [official maps of routes A, B and C](research/official-route-maps.md) have been found; the resolution is not online.
 - Replace the estimated stops, run times and headways with observed or official data.
-- Inventory OSM stops, route relations and named streets; independently verify stop-to-route association and sequence.
-- Reconstruct bus-compatible street geometry and travel times using verified waypoints, not straight lines between neighborhoods.
-- Confirm actual headways, fleet allocation after C, last departures and holiday schedule. Use Python holidays for Colombia when building the feed.
-- Generate and validate GTFS, with a rolling three-month service calendar. Do not publish a feed until geometry and service assumptions are documented and checked.
+- Confirm the current number of buses per route, the last departures and whether route C runs the city loop or the university first.
+- Verify that the routes still run as mapped; no operator news was found after June 2026.
 
 No Moovit data is used. OSM-derived data must retain appropriate attribution and comply with ODbL.

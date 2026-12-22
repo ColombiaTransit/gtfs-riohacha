@@ -6,6 +6,7 @@ on:
       - 'data/research_input.json'
       - 'scripts/build_gtfs.py'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:

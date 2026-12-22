@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-13",
+  "checked_on": "2026-12-22",
   "status": "research_only",
   "agency": {
     "agency_id": "transpadilla",
@@ -78,7 +78,7 @@
         "Mercado Viejo",
         "Terminal de Transportes"
       ],
-      "waypoint_order_status": "user-supplied El Tiempo summary; not independently verified; not a stop list",
+      "waypoint_order_status": "street sequence and direction from the official map; see data/official_routes.json",
       "sources": [
         "municipality",
         "launch",
@@ -86,7 +86,9 @@
         "user_report",
         "route_letters",
         "launch_official",
-        "september_ab"
+        "september_ab",
+        "maps",
+        "map_a"
       ]
     },
     {
@@ -108,34 +110,42 @@
         "Jorge Pérez",
         "El Portal"
       ],
-      "waypoint_order_status": "unordered coverage only",
+      "waypoint_order_status": "street sequence and direction from the official map; see data/official_routes.json",
       "sources": [
         "municipality",
         "secondary",
         "launch",
         "route_letters",
         "launch_official",
-        "september_ab"
+        "september_ab",
+        "maps",
+        "map_b"
       ]
     },
     {
       "id": "C",
       "reported_operating_by": "2026-06-05",
       "route_type": 3,
-      "loop": null,
-      "terminal": null,
+      "loop": true,
+      "terminal": "Punto de Salida, Calle 15",
       "confirmed_sectors": [
         "Calle 15",
-        "Vía hacia Uniguajira",
+        "Centro",
+        "Calle Primera",
+        "Marbella",
+        "La Araña",
         "Universidad de La Guajira"
       ],
-      "waypoint_order_status": "operator map shows urban circuit and university corridor; street-level turn sequence and direction still pending",
+      "waypoint_order_status": "street sequence and direction from the official map; see data/official_routes.json",
       "sources": [
         "route_c",
         "route_c_map",
-        "university_address"
+        "university_address",
+        "maps",
+        "map_c"
       ],
-      "destination": "Universidad de La Guajira"
+      "destination": "Universidad de La Guajira",
+      "order_note": "Order of city loop and university branch not shown on the map"
     }
   ],
   "unconfirmed_additional_routes": 2,
@@ -150,7 +160,11 @@
     "route_c_map": "https://i0.wp.com/guajiranews.com/wp-content/uploads/2026/06/image-261.png?fit=800%2C270&ssl=1",
     "university_address": "https://uniguajira.edu.co/transparencia-y-acceso-a-informacion-publica/informacion-de-contacto/",
     "launch_official": "https://www.riohacha-laguajira.gov.co/NuestraAlcaldia/SaladePrensa/Paginas/Con-diez-buses,-Riohacha-tiene-una-nueva-forma-para-mover-a-su-gente.aspx",
-    "september_ab": "https://genteculturaypueblo.com/2026/09/con-poesia-a-bordo-del-transporte-publico-y-recorridos-por-el-malecon-buscan-declarar-a-los-ninos-de-riohacha-como-guardianes-del-territorio.html"
+    "september_ab": "https://genteculturaypueblo.com/2026/09/con-poesia-a-bordo-del-transporte-publico-y-recorridos-por-el-malecon-buscan-declarar-a-los-ninos-de-riohacha-como-guardianes-del-territorio.html",
+    "maps": "https://linktr.ee/transpadilla.co",
+    "map_a": "https://drive.google.com/file/d/1DQrDgC_b4JNXT1YFLQP2XvHC325p0vYP/view",
+    "map_b": "https://drive.google.com/file/d/1EN7wJwywJZh-iMU8GhQZnWub4TRBx2GG/view",
+    "map_c": "https://drive.google.com/file/d/15ummomfRiFdCpnYxRfLYPOh2Q_px64EI/view"
   },
   "osm_inventory": {
     "run_id": 49110998113,

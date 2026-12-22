@@ -1,17 +1,11 @@
-name: Reconstruct route candidates
+name: Trace official routes
 on:
   pull_request:
     paths:
-      - '.github/workflows/reconstruct.yml'
-      - 'scripts/route_a_candidate.py'
-      - 'data/route_a_candidate.json'
-      - 'data/corridor_probes.json'
-      - 'scripts/probe_corridors.py'
-      - 'scripts/service_scenarios.py'
-      - 'scripts/review_stop_passages.py'
+      - '.github/workflows/trace-routes.yml'
       - 'scripts/trace_official_routes.py'
+      - 'scripts/build_gtfs.py'
       - 'data/official_routes.json'
-      - 'data/service_assumptions.json'
   workflow_dispatch:
     inputs:
       inventory_run:
@@ -22,7 +16,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  reconstruct:
+  trace:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -57,29 +51,17 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          for name in ('roads','anchors','osm-transit'):
+          for name in ('roads','osm-transit'):
               data=json.loads(Path(f'inventory/{name}.json').read_text())
               if data.get('remark') or not isinstance(data.get('elements'),list):
                   raise SystemExit(f'Invalid snapshot: {name}')
               print(name, len(data['elements']))
           Path('inventory/source-run.txt').write_text(os.environ['INVENTORY_RUN']+'\n')
           PY
-      - name: Reconstruct route A
-        env:
-          GRAPHHOPPER_URL: ${{ secrets.GRAPHHOPPER_URL || vars.GRAPHHOPPER_URL }}
-          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
-        run: |
-          python scripts/route_a_candidate.py inventory
-          python scripts/probe_corridors.py inventory
-          python scripts/review_stop_passages.py inventory
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Calculate calendar and fleet sensitivity
-        run: |
-          python -m pip install holidays
-          python scripts/service_scenarios.py --inventory inventory
+      - run: python -m pip install 'holidays>=0.60,<1'
       # Not used by the feed build until reviewed and committed as data/research_input.json.
       - name: Prepare new research input for review
         run: |
@@ -88,13 +70,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: riohacha-route-candidates
-          path: |
-            inventory/route-a-*
-            inventory/probe-*
-            inventory/stop-proximity.csv
-            inventory/stop-passages-review.csv
-            inventory/research-*.csv
-            inventory/source-run.txt
-            build/
+          name: riohacha-traced-routes
+          path: build/
           retention-days: 30

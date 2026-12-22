@@ -12,6 +12,17 @@ The [authorization report](https://guajiranews.com/actualidad-politica/exalcalde
 
 [Route C was reported operating on 5 June 2026](https://guajiranews.com/actualidad/mas-conectividad-para-riohacha-con-la-entrada-en-operacion-de-la-ruta-c-de-transpadilla/). No evidence yet of D/E operation. Current operation after June needs verification.
 
+## Building the feed
+
+`data/research_input.json` holds the reviewed estimates for routes A and B: shapes, stops, times and headways. The workflow *Build research GTFS* builds and validates the feed from that file, so it does not depend on artifacts from earlier runs. To build locally:
+
+```sh
+pip install 'holidays>=0.60,<1'
+python scripts/build_gtfs.py --research --input data/research_input.json --output build/gtfs.zip
+```
+
+To make new estimates, run *OSM transit inventory* on `main`, then *Reconstruct route candidates*. Review `build/research-input.json` in its artifact before committing it as `data/research_input.json`.
+
 ## Next steps
 
 - Obtain the complete Resolución 1501 of 22 December 2023 and current route maps (especially C); check whether the operational routes differ from the authorization.

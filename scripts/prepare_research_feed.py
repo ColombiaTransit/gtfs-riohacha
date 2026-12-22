@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Provisional stop/shape selection for internal review. Never an official schedule."""
-import csv,json,math,sys
+import csv,json,math,os,sys
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -25,7 +25,8 @@ def main():
     objects={(e["type"],str(e["id"])):e for e in elements}
     terminal=[-72.9112715,11.5407389]
     audit=[]
-    data={"status":"research_estimate","review_sources":["Municipal launch information; OSM snapshot run 49111754950; candidate route run 49117161274; explicit estimate for internal review"],"agency":{"name":"Transportes Padilla S.A.S.","url":"https://www.riohacha-laguajira.gov.co/"},"fare_cop":3000,"routes":[]}
+    inventory_run=(raw/"source-run.txt").read_text().strip()
+    data={"status":"research_estimate","review_sources":[f"Municipal launch information; OSM snapshot run {inventory_run}; candidate route run {os.environ.get('GITHUB_RUN_ID','local')}; explicit estimate for internal review"],"agency":{"name":"Transportes Padilla S.A.S.","url":"https://www.riohacha-laguajira.gov.co/"},"fare_cop":3000,"routes":[]}
     allrows=list(csv.DictReader((directory/"stop-passages-review.csv").open()))
     for rid,stem in (("A","route-a-candidate"),("B","probe-b_full-candidate")):
         feat=json.loads((directory/(stem+".geojson")).read_text())

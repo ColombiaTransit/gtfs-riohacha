@@ -1155,10 +1155,6 @@
      11.5425103
     ],
     [
-     -72.9094476,
-     11.5425103
-    ],
-    [
      -72.9100364,
      11.5422042
     ],
@@ -1527,7 +1523,7 @@
      "name": "Terminal de Transportes de Riohacha (Calle 15)",
      "lat": 11.541348,
      "lon": -72.9116322,
-     "shape_index": 287,
+     "shape_index": 286,
      "arrival_secs": 2910,
      "departure_secs": 2910,
      "source": "Start point on the official map; boarding position estimated"
@@ -1990,10 +1986,6 @@
     [
      -72.9159063,
      11.5429632
-    ],
-    [
-     -72.9158396,
-     11.5429672
     ],
     [
      -72.9158396,
@@ -2504,10 +2496,6 @@
      11.5425103
     ],
     [
-     -72.9094476,
-     11.5425103
-    ],
-    [
      -72.9100364,
      11.5422042
     ],
@@ -2696,7 +2684,7 @@
      "name": "Carrera 15 con Calle 11A",
      "lat": 11.5471866,
      "lon": -72.9149742,
-     "shape_index": 114,
+     "shape_index": 113,
      "arrival_secs": 1387,
      "departure_secs": 1397,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2706,7 +2694,7 @@
      "name": "Calle 7 con Carrera 11",
      "lat": 11.5493466,
      "lon": -72.9119457,
-     "shape_index": 120,
+     "shape_index": 119,
      "arrival_secs": 1488,
      "departure_secs": 1498,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2716,7 +2704,7 @@
      "name": "Calle 7 con Carrera 8",
      "lat": 11.5497598,
      "lon": -72.9089603,
-     "shape_index": 123,
+     "shape_index": 122,
      "arrival_secs": 1557,
      "departure_secs": 1567,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2726,7 +2714,7 @@
      "name": "Carrera 6 con Calle 3",
      "lat": 11.5520423,
      "lon": -72.9080032,
-     "shape_index": 135,
+     "shape_index": 134,
      "arrival_secs": 1638,
      "departure_secs": 1648,
      "source": "OSM node 6131507169; use by TransPadilla not confirmed"
@@ -2736,7 +2724,7 @@
      "name": "Avenida Circunvalar con Carrera 4",
      "lat": 11.553242,
      "lon": -72.9065828,
-     "shape_index": 145,
+     "shape_index": 144,
      "arrival_secs": 1697,
      "departure_secs": 1707,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2746,7 +2734,7 @@
      "name": "Avenida Circunvalar con Calle 1",
      "lat": 11.5537198,
      "lon": -72.9037672,
-     "shape_index": 154,
+     "shape_index": 153,
      "arrival_secs": 1770,
      "departure_secs": 1780,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2756,7 +2744,7 @@
      "name": "Avenida Circunvalar con Calle 7",
      "lat": 11.5509189,
      "lon": -72.9019203,
-     "shape_index": 161,
+     "shape_index": 160,
      "arrival_secs": 1849,
      "departure_secs": 1859,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2766,7 +2754,7 @@
      "name": "Avenida Circunvalar con Calle 12",
      "lat": 11.5473462,
      "lon": -72.9014923,
-     "shape_index": 171,
+     "shape_index": 170,
      "arrival_secs": 1931,
      "departure_secs": 1941,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2776,7 +2764,7 @@
      "name": "Calle 14A con Avenida Circunvalar",
      "lat": 11.5444502,
      "lon": -72.9010407,
-     "shape_index": 176,
+     "shape_index": 175,
      "arrival_secs": 2000,
      "departure_secs": 2010,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2786,7 +2774,7 @@
      "name": "Vía Riohacha - Maicao con Calle 17D",
      "lat": 11.5423437,
      "lon": -72.8986358,
-     "shape_index": 183,
+     "shape_index": 182,
      "arrival_secs": 2045,
      "departure_secs": 2055,
      "source": "OSM node 4268047579; use by TransPadilla not confirmed"
@@ -2796,7 +2784,7 @@
      "name": "Carrera 3 con Calle 23",
      "lat": 11.5373442,
      "lon": -72.8966291,
-     "shape_index": 195,
+     "shape_index": 194,
      "arrival_secs": 2149,
      "departure_secs": 2159,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2806,7 +2794,7 @@
      "name": "Calle 24 con Carrera 4A",
      "lat": 11.5359243,
      "lon": -72.8981929,
-     "shape_index": 204,
+     "shape_index": 203,
      "arrival_secs": 2228,
      "departure_secs": 2238,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2816,7 +2804,7 @@
      "name": "Calle 24 con Carrera 7",
      "lat": 11.5356715,
      "lon": -72.9020656,
-     "shape_index": 210,
+     "shape_index": 209,
      "arrival_secs": 2315,
      "departure_secs": 2325,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2826,7 +2814,7 @@
      "name": "Carrera 8 con Calle 24",
      "lat": 11.5346801,
      "lon": -72.9067554,
-     "shape_index": 219,
+     "shape_index": 218,
      "arrival_secs": 2424,
      "departure_secs": 2434,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2836,7 +2824,7 @@
      "name": "Carrera 8 con Calle 20",
      "lat": 11.5379918,
      "lon": -72.9072206,
-     "shape_index": 224,
+     "shape_index": 223,
      "arrival_secs": 2501,
      "departure_secs": 2511,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2846,7 +2834,7 @@
      "name": "Carrera 8 con Calle 16 Bis",
      "lat": 11.5412856,
      "lon": -72.9077383,
-     "shape_index": 230,
+     "shape_index": 229,
      "arrival_secs": 2578,
      "departure_secs": 2588,
      "source": "Estimated stop on the official route; not confirmed"
@@ -2856,7 +2844,7 @@
      "name": "Calle 15 con Carrera 10",
      "lat": 11.5425103,
      "lon": -72.9094476,
-     "shape_index": 235,
+     "shape_index": 234,
      "arrival_secs": 2658,
      "departure_secs": 2668,
      "source": "OSM node 4268063790; use by TransPadilla not confirmed"
@@ -2866,7 +2854,7 @@
      "name": "Terminal de Transportes de Riohacha (Calle 15)",
      "lat": 11.541348,
      "lon": -72.9116322,
-     "shape_index": 239,
+     "shape_index": 237,
      "arrival_secs": 2716,
      "departure_secs": 2716,
      "source": "Start point on the official map; boarding position estimated"
@@ -4467,10 +4455,6 @@
      11.5425103
     ],
     [
-     -72.9094476,
-     11.5425103
-    ],
-    [
      -72.9100364,
      11.5422042
     ],
@@ -4809,7 +4793,7 @@
      "name": "Terminal de Transportes de Riohacha (Calle 15)",
      "lat": 11.541348,
      "lon": -72.9116322,
-     "shape_index": 395,
+     "shape_index": 394,
      "arrival_secs": 3191,
      "departure_secs": 3191,
      "source": "Start point on the official map; boarding position estimated"

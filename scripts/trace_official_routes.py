@@ -235,11 +235,13 @@ def build_input(net,spec,terminals,elements,inventory_run):
                 stop=register(pos,head,sid,label,"Estimated stop on the official route; not confirmed" if estimated else f"OSM {v['id'][4:].replace('_',' ')}; use by TransPadilla not confirmed")
             if out and out[-1]["stop_id"]==stop["id"]:continue
             clock+=travel(previous,v["s"]);previous=v["s"]
-            if dist(shape[v["seg"]+offset],v["q"])>0.5:
-                offset+=1;shape.insert(v["seg"]+offset,v["q"])
+            i=v["seg"]+offset
+            if i+1<len(shape) and dist(shape[i+1],v["q"])<=0.5:i+=1  # stop is at the next node
+            elif dist(shape[i],v["q"])>0.5:
+                offset+=1;i+=1;shape.insert(i,v["q"])
             arrive=round(clock);last=k==len(visits)-1
             if out and not last:clock+=service["dwell_secs"]
-            out.append(dict(stop_id=stop["id"],name=stop["name"],lat=round(stop["pos"][0],7),lon=round(stop["pos"][1],7),shape_index=v["seg"]+offset,arrival_secs=arrive,departure_secs=round(clock),source=stop["source"]))
+            out.append(dict(stop_id=stop["id"],name=stop["name"],lat=round(stop["pos"][0],7),lon=round(stop["pos"][1],7),shape_index=i,arrival_secs=arrive,departure_secs=round(clock),source=stop["source"]))
         duration=out[-1]["arrival_secs"];buses=service["buses"][route["id"]]
         step=service["round_headway_to_secs"];headway=math.ceil((duration+service["layover_secs"])/buses/step)*step
         windows={day:[dict(start=a,end=hms(int(b[:2])*3600-duration+1),headway_secs=headway)] for day,(a,b) in service["windows"].items()}

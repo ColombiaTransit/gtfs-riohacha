@@ -31,9 +31,15 @@ The labels on the maps are landmarks. They are not confirmed as stops.
 
 Buses on A run Calle 35, Carrera 7H, Calle 70, Carrera 12C and Calle 40 in place of Carrera 7 south of Mercado Nuevo. Buses on B use Calle 22 in place of Calle 24. Do not use this as the regular alignment.
 
-## Effect on the research feed
+## Use in the research feed
 
-The shapes in the 13 December prerelease were made without these maps and must be redrawn. For example, shape B stays about 800 m from the airport access, while the official map runs along it. Shape C can now be built.
+`data/official_routes.json` holds these sequences with OpenStreetMap street names. Nearly every turn on the maps is a real crossing in OSM. Differences and choices:
+
+- The link from Calle 33 to Calle 15 on route B is labelled Carrera 33 on the map; in OSM that crossing does not exist there and the bus is routed over Carrera 37 and 36.
+- "Carrera 1E" on route B is taken as the road towards Maicao, then Diagonal 22A to Carrera 3.
+- The southern part of Carrera 7 on route A is Vía Riohacha - Villa Martín in OSM.
+- Route A returns from the coast over Carrera 7 and 6A, which are not labelled on the map.
+- Route C is modelled as the city loop first, then the university. The order is not on the map.
 
 ## Resolución 1501 of 22 December 2023
 

@@ -1,0 +1,99 @@
+{
+  "source": "Official TransPadilla maps, see research/official-route-maps.md",
+  "terminal": {"stop_id": "osm_node_10760104351", "name": "Terminal de Transportes de Riohacha", "point": [11.5407389, -72.9112715], "street": "Calle 15"},
+  "agency": {"name": "Transportes Padilla S.A.S.", "url": "https://linktr.ee/transpadilla.co"},
+  "fare_cop": 3000,
+  "stops": {
+    "source": "OSM stops along the route where available, otherwise estimated at crossings; none confirmed by the operator",
+    "osm_max_distance_m": 20, "min_spacing_m": 250, "spacing_m": 400, "max_gap_m": 600, "share_within_m": 40,
+    "no_estimates_on": ["Vía Riohacha - Maicao"],
+    "exclude_osm": ["node/4945804321"],
+    "landmarks": [
+      {"name": "Mercado Nuevo", "point": [11.5281882, -72.8988897], "within_m": 300},
+      {"name": "SENA", "point": [11.5349586, -72.9176274], "within_m": 250},
+      {"name": "Aeropuerto", "point": [11.5296111, -72.9176667], "within_m": 250}
+    ]
+  },
+  "service": {
+    "source": "Service window from the district's launch announcement; speed and headway estimated",
+    "windows": {"mon_sat": ["06:00:00", "20:00:00"], "sun_holiday": ["06:00:00", "18:00:00"]},
+    "speed_kmh": 20, "speed_kmh_by_street": {"Vía Riohacha - Maicao": 45, "Vía Riohacha - Villa Martín": 30},
+    "dwell_secs": 10, "layover_secs": 300, "round_headway_to_secs": 300,
+    "buses": {"A": 3, "B": 3, "C": 4},
+    "notes": "Ten buses were documented at launch, before route C. Spreading them 3/3/4 is an assumption. The last departure is set so that the trip ends within the service window."
+  },
+  "notes": "Each leg: the street(s) followed ('on') and the crossing or point where it ends ('to'). Street names as in OpenStreetMap; 'Avenida' prefix is ignored. Calle Ancha = Calle 7. The coastal road shown as Calle Primera is mapped as Avenida Circunvalar.",
+  "routes": [
+    {
+      "id": "A", "name": "Terminal - Mercado Nuevo - Dividivi - SENA - Centro", "color": "E30613", "text_color": "FFFFFF",
+      "legs": [
+        {"on": ["Calle 15"], "to": ["Calle 15", "Carrera 7"]},
+        {"on": ["Carrera 7", "Vía Riohacha - Villa Martín"], "to": ["Vía Riohacha - Villa Martín", "Calle 70"]},
+        {"on": ["Calle 70"], "to": ["Calle 70", "Carrera 7H"]},
+        {"on": ["Carrera 7H"], "to": ["Carrera 7H", "Calle 34B"]},
+        {"on": ["Calle 34B"], "to": ["Calle 34B", "Carrera 12A"]},
+        {"on": ["Carrera 12A"], "to": ["Carrera 12A", "Calle 33"]},
+        {"on": ["Calle 33"], "to": ["Calle 33", "Carrera 14A"]},
+        {"on": ["Carrera 14A"], "to": ["Carrera 14A", "Calle 28A"]},
+        {"on": ["Calle 28A"], "to": ["Calle 28A", "Carrera 15"]},
+        {"on": ["Carrera 15"], "to": ["Carrera 15", "Calle 22"]},
+        {"on": ["Calle 22"], "to": ["Calle 22", "Carrera 21"]},
+        {"on": ["Carrera 21"], "to": ["Carrera 21", "Calle 15"]},
+        {"on": ["Calle 15"], "to": ["Calle 15", "Carrera 15"]},
+        {"on": ["Carrera 15"], "to": ["Carrera 15", "Circunvalar"]},
+        {"on": ["Circunvalar"], "to": ["Circunvalar", "Carrera 7"]},
+        {"on": ["Carrera 7"], "to": ["Carrera 7", "Carrera 6A"]},
+        {"on": ["Carrera 6A", "Carrera 7", "Rotonda Francisco El Hombre", "Calle 15"], "to": "terminal"}
+      ]
+    },
+    {
+      "id": "B", "name": "Terminal - Aeropuerto - Centro - La Araña - Estadio", "color": "00155F", "text_color": "FFFFFF",
+      "legs": [
+        {"on": ["Calle 15"], "to": ["Calle 15", "Carrera 15"]},
+        {"on": ["Carrera 15"], "to": ["Carrera 15", "Calle 27"]},
+        {"on": ["Calle 27"], "to": ["Calle 27", "Calle 27A"]},
+        {"on": ["Calle 27A"], "to": ["Calle 27A", "Carrera 26"]},
+        {"on": ["Carrera 26"], "to": ["Carrera 26", "Calle 33"]},
+        {"on": ["Calle 33"], "to": ["Calle 33", "Carrera 37"]},
+        {"on": ["Carrera 37", "Carrera 36"], "to": ["Vía Santa Marta - Riohacha", "Carrera 36"]},
+        {"on": ["Vía Santa Marta - Riohacha", "Calle 15"], "to": ["Calle 15", "Carrera 26"]},
+        {"on": ["Carrera 26"], "to": ["Carrera 26", "Calle 14C"]},
+        {"on": ["Calle 14C"], "to": ["Calle 14C", "Carrera 20"]},
+        {"on": ["Carrera 20"], "to": ["Carrera 20", "Calle 14A"]},
+        {"on": ["Calle 14A"], "to": ["Calle 14A", "Carrera 17"]},
+        {"on": ["Carrera 17"], "to": ["Carrera 17", "Calle 14"]},
+        {"on": ["Calle 14"], "to": ["Calle 14", "Carrera 15"]},
+        {"on": ["Carrera 15"], "to": ["Carrera 15", "Calle 7"]},
+        {"on": ["Calle 7"], "to": ["Calle 7", "Carrera 6"]},
+        {"on": ["Carrera 6"], "to": ["Carrera 6", "Circunvalar"]},
+        {"on": ["Circunvalar"], "to": ["Circunvalar", "Calle 14A"]},
+        {"on": ["Vía Riohacha - Maicao", "Calle 14A"], "to": ["Vía Riohacha - Maicao", "Diagonal 22A"]},
+        {"on": ["Diagonal 22A", "Carrera 3"], "to": ["Carrera 3", "Calle 24"]},
+        {"on": ["Calle 24"], "to": ["Calle 24", "Carrera 8"]},
+        {"on": ["Carrera 8"], "to": ["Carrera 8", "Calle 15"]},
+        {"on": ["Calle 15"], "to": "terminal"}
+      ]
+    },
+    {
+      "id": "C", "name": "Terminal - Centro - Marbella - Uniguajira", "color": "FFB800", "text_color": "000000",
+      "notes": "The map does not give the order of the two parts. City loop first is assumed: it passes the terminal eastbound and continues to the university without turning back.",
+      "legs": [
+        {"on": ["Calle 15"], "to": ["Calle 15", "Carrera 6"]},
+        {"on": ["Carrera 6"], "to": ["Carrera 6", "Circunvalar"]},
+        {"on": ["Circunvalar"], "to": ["Circunvalar", "Carrera 11"]},
+        {"on": ["Carrera 11"], "to": ["Carrera 11", "Calle 7"]},
+        {"on": ["Calle 7"], "to": ["Calle 7", "Carrera 15"]},
+        {"on": ["Carrera 15"], "to": ["Carrera 15", "Calle 13"]},
+        {"on": ["Calle 13"], "to": ["Calle 13", "Carrera 20"]},
+        {"on": ["Carrera 20"], "to": ["Carrera 20", "Calle 12A"]},
+        {"on": ["Calle 12A", "Calle 12A Bis"], "to": ["Calle 12A Bis", "Carrera 26"]},
+        {"on": ["Carrera 26"], "to": ["Carrera 26", "Calle 15"]},
+        {"on": ["Calle 15"], "to": "terminal"},
+        {"on": ["Calle 15", "Calle 14A"], "to": ["Calle 14A", "Vía Riohacha - Maicao"]},
+        {"on": ["Vía Riohacha - Maicao"], "to": {"name": "Universidad de La Guajira", "point": [11.5121443, -72.870554]}},
+        {"on": ["Vía Riohacha - Maicao"], "to": ["Calle 14A", "Vía Riohacha - Maicao"]},
+        {"on": ["Calle 14A", "Calle 15"], "to": "terminal"}
+      ]
+    }
+  ]
+}

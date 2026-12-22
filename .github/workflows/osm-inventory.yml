@@ -5,15 +5,11 @@ on:
     paths:
       - '.github/workflows/osm-inventory.yml'
       - 'data/route_inventory.json'
-      - 'data/geographic_anchors.json'
-      - 'scripts/review_anchors.py'
   push:
     branches: [main]
     paths:
       - '.github/workflows/osm-inventory.yml'
       - 'data/route_inventory.json'
-      - 'data/geographic_anchors.json'
-      - 'scripts/review_anchors.py'
 permissions:
   contents: read
 jobs:
@@ -80,7 +76,7 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
               f.write(summary)
           PY
-      - name: Fetch streets and named geographic anchors
+      - name: Fetch streets
         run: |
           url="${OVERPASS_URL:?Configure OVERPASS_URL}"
           url="${url%/}"
@@ -90,39 +86,15 @@ jobs:
           way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|busway|road)(_link)?$"](11.48,-72.96,11.58,-72.83);
           out geom;
           EOF
-          cat > inventory/anchors.overpass <<'EOF'
-          [out:json][timeout:120];
-          (
-            nwr["name"]["place"](11.48,-72.96,11.58,-72.83);
-            nwr["name"]["amenity"~"^(university|college|school|bus_station|marketplace)$"](11.48,-72.96,11.58,-72.83);
-            nwr["name"~"Terminal|Aeropuerto|SENA|Uniguajira|Universidad de La Guajira|Mercado|Cuatro Vías|Cañones",i](11.48,-72.96,11.58,-72.83);
-          );
-          out center;
-          EOF
-          for part in roads anchors; do
-            curl --silent --show-error --fail-with-body --retry 1 --max-time 150 --data-urlencode "data@inventory/$part.overpass" "$url" -o "inventory/$part.json"
-          done
+          curl --silent --show-error --fail-with-body --retry 1 --max-time 150 --data-urlencode "data@inventory/roads.overpass" "$url" -o inventory/roads.json
           python - <<'PY'
-          import json, csv
-          for part in ('roads','anchors'):
-              with open(f'inventory/{part}.json') as f:
-                  data=json.load(f)
-              if data.get('remark') or 'elements' not in data:
-                  raise SystemExit(f'Incomplete {part} query')
-              print(f'{part}: {len(data["elements"])}')
-              if part=='anchors':
-                  with open('inventory/anchors.csv','w',newline='') as f:
-                      w=csv.writer(f)
-                      w.writerow(['osm_type','osm_id','name','lat','lon','place','amenity'])
-                      for e in data['elements']:
-                          t=e.get('tags',{})
-                          p=e.get('center',e)
-                          row=[e['type'],e['id'],t.get('name',''),p.get('lat',''),p.get('lon',''),t.get('place',''),t.get('amenity','')]
-                          w.writerow(row)
-                          print(*row)
+          import json
+          with open('inventory/roads.json') as f:
+              data=json.load(f)
+          if data.get('remark') or not data.get('elements'):
+              raise SystemExit('Incomplete roads query')
+          print(f'roads: {len(data["elements"])}')
           PY
-      - name: Review anchor and street candidates
-        run: python scripts/review_anchors.py inventory
       - uses: actions/upload-artifact@v4
         if: always()
         with:

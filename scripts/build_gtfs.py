@@ -54,7 +54,7 @@ def build(data, out, start, test=False, research=False):
         length=[0.]
         for a,b in zip(coords,coords[1:]):length.append(length[-1]+dist(a,b))
         if length[-1]<=0:raise ValueError("Zero-length shape")
-        add("routes",route_id=rid,agency_id="transpadilla",route_short_name=rid,route_long_name=route["name"],route_type=3,continuous_pickup=1,continuous_drop_off=1)
+        add("routes",route_id=rid,agency_id="transpadilla",route_short_name=rid,route_long_name=route["name"],route_type=3,route_color=route.get("color",""),route_text_color=route.get("text_color",""),continuous_pickup=1,continuous_drop_off=1)
         for i,(x,y) in enumerate(coords):
             add("shapes",shape_id=rid,shape_pt_lat=y,shape_pt_lon=x,shape_pt_sequence=i+1,shape_dist_traveled=round(length[i]/1000,6))
         last_index=-1
@@ -66,7 +66,7 @@ def build(data, out, start, test=False, research=False):
                 raise ValueError(f"{rid}: invalid stop order/times")
             if dist(coords[i],[v["lon"],v["lat"]])>50:raise ValueError(f"{rid}: stop >50m from reviewed shape point")
             if not v.get("source"):raise ValueError(f"{rid}: missing stop evidence")
-            row=dict(stop_id=v["stop_id"],stop_name=v["name"],stop_lat=v["lat"],stop_lon=v["lon"])
+            row=dict(stop_id=v["stop_id"],stop_name=v["name"],stop_desc=v["source"] if research else "",stop_lat=v["lat"],stop_lon=v["lon"])
             if v["stop_id"] in stop_registry and stop_registry[v["stop_id"]]!=row:raise ValueError("Conflicting stop identity")
             stop_registry[v["stop_id"]]=row
             last_index,last_depart=i,b
